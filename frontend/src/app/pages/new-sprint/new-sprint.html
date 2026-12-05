@@ -1,0 +1,236 @@
+<div class="new-sprint-page">
+    <app-sidebar></app-sidebar>
+    <main class="main">
+        <!-- TOPBAR -->
+        <app-topbar></app-topbar>
+        <!-- CONTENT -->
+        <div class="content">
+            <div class="page-header">
+                <div>
+                    <h1>
+                        Start New Sprint
+                    </h1>
+                    <p>
+                        Plan your sprint, set goals and select the work to be completed.
+                    </p>
+                </div>
+            </div>
+            <!-- SPRINT CARD -->
+            <div class="sprint-card">
+                <div class="card-header">
+                    <h2>
+                        Sprint Details
+                    </h2>
+                    <p>
+                        Configure the basic details for your new sprint.
+                    </p>
+                </div>
+                <div class="form">
+                    <!-- SPRINT NAME -->
+                    <div class="form-group full">
+                        <label>
+                            Sprint Name
+                            <span>*</span>
+                        </label>
+                        <input type="text" [(ngModel)]="sprint.name"
+                            placeholder="e.g. Sprint 4 - Authentication & Dashboard" />
+                    </div>
+                    <!-- PROJECT -->
+                    <div class="form-group">
+                        <label>
+                            Project
+                            <span>*</span>
+                        </label>
+                        <select [(ngModel)]="sprint.project_id">
+                            <option value="">
+                                Select project
+                            </option>
+                            @for (project of projects; track project.id) {
+                            <option [value]="project.id">
+                                {{ project.name }}
+                            </option>
+                            }
+                        </select>
+                    </div>
+                    <!-- DURATION -->
+                    <div class="form-group">
+                        <label>
+                            Sprint Duration
+                            <span>*</span>
+                        </label>
+                        <select [(ngModel)]="sprint.duration">
+                            <option value="1 Week">
+                                1 Week
+                            </option>
+                            <option value="2 Weeks">
+                                2 Weeks
+                            </option>
+                            <option value="3 Weeks">
+                                3 Weeks
+                            </option>
+                            <option value="4 Weeks">
+                                4 Weeks
+                            </option>
+                        </select>
+                    </div>
+                    <!-- START DATE -->
+                    <div class="form-group">
+                        <label>
+                            Start Date
+                            <span>*</span>
+                        </label>
+                        <input type="date" [(ngModel)]="sprint.start_date" />
+                    </div>
+                    <!-- END DATE -->
+                    <div class="form-group">
+                        <label>
+                            End Date
+                        </label>
+                        <input type="date" [(ngModel)]="sprint.end_date" />
+                    </div>
+                    <!-- SPRINT GOAL -->
+                    <div class="form-group full">
+                        <label>
+                            Sprint Goal
+                            <span>*</span>
+                        </label>
+                        <textarea rows="4" [(ngModel)]="sprint.goal"
+                            placeholder="What should the team achieve during this sprint?"></textarea>
+                    </div>
+                    <!-- ============================ -->
+                    <!-- SPRINT MEMBERS -->
+                    <!-- ============================= -->
+                    <div class="form-group full">
+                        <label>
+                            Sprint Members
+                            <span>*</span>
+                        </label>
+                        <div class="members-container">
+                            @if (users.length === 0) {
+                            <div class="no-members">
+                                No team members available.
+                            </div>
+                            }
+                            @for (user of users; track user.id) {
+                            <div class="member-row">
+                                <!-- MEMBER -->
+                                <div class="member-info">
+                                    <input type="checkbox" [checked]="isMemberSelected(user.id)"
+                                        (change)="toggleMember(user)" />
+                                    <div class="member-details">
+                                        <strong>
+                                            {{ user.name }}
+                                        </strong>
+                                        <small>
+                                            {{ user.email }}
+                                        </small>
+                                    </div>
+                                </div>
+                                <!-- AVAILABLE HOURS -->
+                                @if (isMemberSelected(user.id)) {
+                                <div class="member-hours">
+                                    <label>
+                                        Available Hours
+                                    </label>
+                                    <input type="number" min="0" [(ngModel)]="
+                                                    selectedMembers[
+                                                        selectedMembers.findIndex(
+                                                            m => m.user_id === user.id
+                                                        )
+                                                    ].available_hours
+                                                " />
+                                </div>
+                                }
+                            </div>
+                            }
+                        </div>
+                    </div>
+                    <!-- ============================= -->
+                    <!-- TEAM CAPACITY -->
+                    <!-- ============================= -->
+                    <div class="form-group">
+                        <label>
+                            Team Capacity
+                        </label>
+                        <input type="number" [value]="getTotalCapacity()" readonly />
+                        <small class="field-hint">
+                            Automatically calculated from sprint members.
+                        </small>
+                    </div>
+                    <!-- PLANNED STORY POINTS -->
+                    <div class="form-group">
+                        <label>
+                            Planned Story Points
+                        </label>
+                        <input type="number" min="0" [(ngModel)]="sprint.planned_story_points" placeholder="e.g. 30" />
+                    </div>
+                    <!-- STATUS -->
+                    <div class="form-group">
+                        <label>
+                            Sprint Status
+                        </label>
+                        <select [(ngModel)]="sprint.status">
+                            <option value="Planned">
+                                Planned
+                            </option>
+                            <option value="Active">
+                                Active
+                            </option>
+                            <option value="Completed">
+                                Completed
+                            </option>
+                        </select>
+                    </div>
+                    <!-- SET ACTIVE SPRINT -->
+                    <div class="option full">
+                        <div class="option-content">
+                            <div class="option-icon">
+                                ✓
+                            </div>
+                            <div class="option-text">
+                                <strong>
+                                    Set as active sprint
+                                </strong>
+                                <p>
+                                    Make this the current active sprint for the project.
+                                </p>
+                            </div>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" [(ngModel)]="sprint.is_active" />
+                            <span></span>
+                        </label>
+                    </div>
+                    <!-- AI PLANNING -->
+                    <div class="ai-option full">
+                        <div class="ai-icon">
+                            ✦
+                        </div>
+                        <div class="ai-text">
+                            <strong>
+                                Generate sprint plan with AI
+                            </strong>
+                            <p>
+                                SprintPilot AI can suggest tasks, priorities and
+                                sprint goals based on your backlog.
+                            </p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" [(ngModel)]="sprint.generate_ai_plan" />
+                            <span></span>
+                        </label>
+                    </div>
+                    <!-- ACTIONS -->
+                    <div class="form-actions full">
+                        <button type="button" class="cancel-button" (click)="cancel()">
+                            Cancel
+                        </button>
+                        <button type="button" class="start-button" (click)="createSprint()">
+                            Start Sprint
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>

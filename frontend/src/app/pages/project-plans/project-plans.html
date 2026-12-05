@@ -1,0 +1,168 @@
+<app-sidebar></app-sidebar>
+
+<div class="project-plans-page">
+
+  <div class="page-header">
+
+    <div>
+      <button
+        class="back-button"
+        (click)="goToProjects()"
+      >
+        ← Projects
+      </button>
+
+      <h1>Project Plans</h1>
+
+      <p>
+        View AI-generated project plans for your projects.
+      </p>
+    </div>
+
+    <button
+      class="primary-button"
+      (click)="generateNewPlan()"
+    >
+      + Generate Project Plan
+    </button>
+
+  </div>
+
+  <div
+    *ngIf="loading"
+    class="loading-container"
+  >
+    <div class="loader"></div>
+    <p>Loading project plans...</p>
+  </div>
+
+  <div
+    *ngIf="!loading && projects.length === 0"
+    class="empty-container"
+  >
+
+    <div class="empty-icon">
+      ✦
+    </div>
+
+    <h2>No Projects Found</h2>
+
+    <p>
+      Create a project first and then generate an AI project plan.
+    </p>
+
+    <button
+      class="primary-button"
+      (click)="goToProjects()"
+    >
+      Go to Projects
+    </button>
+
+  </div>
+
+  <div
+    *ngIf="!loading && projects.length > 0"
+    class="plans-grid"
+  >
+
+    <div
+      class="plan-card"
+      *ngFor="let project of projects"
+    >
+
+      <div class="card-header">
+
+        <div class="project-icon">
+          ✦
+        </div>
+
+        <span
+          class="status"
+          [class.not-generated]="!project.hasPlan"
+        >
+          {{ project.hasPlan ? 'Plan Generated' : 'Not Generated' }}
+        </span>
+
+      </div>
+
+      <div class="card-content">
+
+        <h2>
+          {{ project.name }}
+        </h2>
+
+        <p class="description">
+          {{ project.description || 'No project description available.' }}
+        </p>
+
+        <div class="project-info">
+
+          <div class="info-item">
+            <span>Project Type</span>
+
+            <strong>
+              {{ project.project_type || 'Software Project' }}
+            </strong>
+          </div>
+
+          <div class="info-item">
+            <span>Methodology</span>
+
+            <strong>
+              {{ project.methodology || 'Agile' }}
+            </strong>
+          </div>
+
+          <div class="info-item">
+            <span>Priority</span>
+
+            <strong>
+              {{ project.priority || 'Medium' }}
+            </strong>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="card-footer">
+
+  <span
+    class="plan-label"
+    *ngIf="project.hasPlan"
+  >
+    AI Project Plan Available
+  </span>
+
+  <span
+    class="plan-label not-available"
+    *ngIf="!project.hasPlan"
+  >
+    AI Project Plan Not Generated
+  </span>
+
+  <button
+    *ngIf="project.hasPlan"
+    class="view-button"
+    (click)="viewProjectPlan(project.id)"
+  >
+    View Plan
+    <span>→</span>
+  </button>
+
+  <button
+    *ngIf="!project.hasPlan"
+    class="generate-button"
+    (click)="generateProjectPlan(project.id)"
+  >
+    Generate Plan
+    <span>→</span>
+  </button>
+
+</div>
+
+    </div>
+
+  </div>
+
+</div>

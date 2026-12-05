@@ -1,0 +1,241 @@
+<div class="help-page">
+
+  <app-sidebar></app-sidebar>
+  <main class="main">
+    <!-- TOPBAR -->
+    <app-topbar></app-topbar>
+    <!-- CONTENT -->
+    <div class="content">
+      <!-- PAGE HEADER -->
+      <div class="page-header">
+        <div>
+          <h1>
+            Help & Support
+          </h1>
+          <p>
+            Find answers, learn how SprintPilot AI works, or contact our support team.
+          </p>
+        </div>
+      </div>
+      <!-- HERO SEARCH -->
+      <section class="help-hero">
+        <div class="hero-icon">
+          ?
+        </div>
+        <h2>
+          How can we help?
+        </h2>
+        <p>
+          Search our help center or browse the topics below.
+        </p>
+        <div class="large-search">
+          <span>
+            ⌕
+          </span>
+          <input type="text" placeholder="Search for articles, features, or questions..." [(ngModel)]="searchTerm"
+            (keyup.enter)="searchHelp()" />
+          <button type="button" (click)="searchHelp()">
+            Search
+          </button>
+        </div>
+      </section>
+      <!-- QUICK HELP -->
+      <section class="section">
+        <div class="section-header">
+          <div>
+            <h2>
+              Quick Help
+            </h2>
+            <p>
+              Explore common topics and features.
+            </p>
+          </div>
+        </div>
+        <div class="help-grid">
+          <!-- GETTING STARTED -->
+          <div class="help-card">
+            <div class="help-card-icon">
+              →
+            </div>
+            <div>
+              <h3>
+                Getting Started
+              </h3>
+              <p>
+                Learn how to set up your workspace and start your first project.
+              </p>
+              <button type="button" (click)="openGettingStarted()">
+                Learn More →
+              </button>
+            </div>
+          </div>
+          <!-- PROJECTS -->
+          <div class="help-card">
+            <div class="help-card-icon">
+              ◈
+            </div>
+            <div>
+              <h3>
+                Projects
+              </h3>
+              <p>
+                Learn how to create projects, manage tasks and track progress.
+              </p>
+              <button type="button" (click)="openProjects()">
+                Learn More →
+              </button>
+            </div>
+          </div>
+          <!-- AI -->
+          <div class="help-card">
+            <div class="help-card-icon ai">
+              ✦
+            </div>
+            <div>
+              <h3>
+                AI Features
+              </h3>
+              <p>
+                Learn how AI can generate tasks, summaries, reports and insights.
+              </p>
+              <button type="button" (click)="openAiFeatures()">
+                Learn More →
+              </button>
+            </div>
+          </div>
+          <!-- DOCUMENTS -->
+          <div class="help-card">
+            <div class="help-card-icon">
+              ▤
+            </div>
+            <div>
+              <h3>
+                Documents
+              </h3>
+              <p>
+                Learn how to upload documents and use them with AI-powered search.
+              </p>
+              <button type="button" (click)="openDocuments()">
+                Learn More →
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- FAQ + SUPPORT -->
+      <div class="bottom-grid">
+        <!-- FAQ -->
+        <section class="faq-card" id="faq-section">
+          <div class="card-heading">
+            <div>
+              <h2>
+                Frequently Asked Questions
+              </h2>
+              <p>
+                Quick answers to common questions.
+              </p>
+            </div>
+            <button class="view-all" type="button" (click)="viewAllFaqs()">
+              View All
+            </button>
+          </div>
+          <div class="faq-list">
+            @for (
+            faq of faqs;
+            track faq.question;
+            let i = $index
+            ) {
+            <div class="faq-row" [id]="'faq-' + i" [class.open]="selectedFaqIndex === i" (click)="openFaq(i)">
+              <div>
+                <strong>
+                  {{ faq.question }}
+                </strong>
+                @if (selectedFaqIndex === i) {
+                <p>
+                  {{ faq.answer }}
+                </p>
+                }
+              </div>
+              <span [class.rotate]="selectedFaqIndex === i">
+                ›
+              </span>
+            </div>
+            }
+          </div>
+        </section>
+        <!-- SUPPORT -->
+        <section class="support-card">
+          <div class="support-icon">
+            ♧
+          </div>
+          <h2>
+            Still need help?
+          </h2>
+          <p>
+            Our support team is here to help you with any questions or issues.
+          </p>
+          <button class="support-button" type="button" (click)="contactSupport()">
+            Contact Support
+          </button>
+          <span class="support-time">
+            Usually responds within 24 hours
+          </span>
+        </section>
+      </div>
+      <!-- BOTTOM LINKS -->
+      <section class="resources">
+        <!-- DOCUMENTATION -->
+        <div class="resource" (click)="openDocumentation()">
+          <span class="resource-icon">
+            ▣
+          </span>
+          <div>
+            <strong>
+              Documentation
+            </strong>
+            <p>
+              Read detailed guides and documentation.
+            </p>
+          </div>
+          <span class="arrow">
+            →
+          </span>
+        </div>
+        <!-- VIDEO TUTORIALS -->
+        <div class="resource" (click)="openVideoTutorials()">
+          <span class="resource-icon">
+            ▶
+          </span>
+          <div>
+            <strong>
+              Video Tutorials
+            </strong>
+            <p>
+              Watch tutorials to learn SprintPilot AI.
+            </p>
+          </div>
+          <span class="arrow">
+            →
+          </span>
+        </div>
+        <!-- AI ASSISTANT -->
+        <div class="resource" (click)="openAiAssistant()">
+          <span class="resource-icon">
+            ✦
+          </span>
+          <div>
+            <strong>
+              Ask AI Assistant
+            </strong>
+            <p>
+              Get instant answers from your AI assistant.
+            </p>
+          </div>
+          <span class="arrow">
+            →
+          </span>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>

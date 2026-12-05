@@ -1,0 +1,296 @@
+<div class="dashboard">
+    <!-- ================= SIDEBAR ================= -->
+    <app-sidebar></app-sidebar>
+    <!-- ================= MAIN ================= -->
+    <main class="main">
+        <!-- TOP BAR -->
+        <app-topbar></app-topbar>
+        <!-- ================= CONTENT ================= -->
+        <div class="content">
+            <!-- WELCOME -->
+            <section class="welcome">
+                <div>
+                    <h1>
+                        {{ greeting }}, {{ userName }}
+                        <span>👋</span>
+                    </h1>
+                    <p>
+                        Here's what's happening with your projects today.
+                    </p>
+                </div>
+                <button class="create-button" routerLink="/create-project">
+                    <span>+</span>
+                    Create Project
+                </button>
+            </section>
+            <!-- ================= STATS ================= -->
+            <section class="stats">
+                <!-- PROJECTS -->
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span>
+                            Total Projects
+                        </span>
+                        <div class="stat-icon purple">
+                            ▣
+                        </div>
+                    </div>
+                    <h2>
+                        {{ projectCount }}
+                    </h2>
+                    <!-- <div class="stat-footer positive">
+                        <span>↑ 12.5%</span>
+                        <span>
+                            from last month
+                        </span>
+                    </div> -->
+                </div>
+                <!-- TASKS -->
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span>
+                            Active Tasks
+                        </span>
+                        <div class="stat-icon blue">
+                            ✓
+                        </div>
+                    </div>
+                    <h2>
+                       {{ activeTasks }}
+                    </h2>
+                    <!-- <div class="stat-footer positive">
+                        <span>↑ 8.2%</span>
+                        <span>
+                            from last week
+                        </span>
+                    </div> -->
+                </div>
+                <!-- COMPLETED -->
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span>
+                            Completed
+                        </span>
+                        <div class="stat-icon green">
+                            ✓
+                        </div>
+                    </div>
+                    <h2>
+                        {{ completedTasks }}
+                    </h2>
+                    <!-- <div class="stat-footer positive">
+                        <span>↑ 15.4%</span>
+                        <span>
+                            this month
+                        </span>
+                    </div> -->
+                </div>
+                <!-- AI -->
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span>
+                            AI Actions
+                        </span>
+                        <div class="stat-icon purple">
+                            ✦
+                        </div>
+                    </div>
+                    <h2>
+                        {{ aiActions }}
+                    </h2>
+                    <div class="stat-footer">
+                        <span>
+                            AI actions
+                        </span>
+                        <span>
+                            this week
+                        </span>
+                    </div>
+                </div>
+            </section>
+            <!-- ================= MAIN GRID ================= -->
+            <section class="main-grid">
+                <!-- PROJECTS -->
+                <div class="card projects-card">
+                    <div class="card-header">
+                        <div>
+                            <h3>
+                                Recent Projects
+                            </h3>
+                            <p>
+                                Your most recently updated projects
+                            </p>
+                        </div>
+                        <button class="view-button" routerLink="/projects">
+                            View all ↗
+                        </button>
+                    </div>
+                    <div class="project" *ngFor="let project of recentProjects">
+                        <div class="project-logo purple-logo">
+                            {{ project.name.substring(0, 2).toUpperCase() }}
+                        </div>
+
+                        <div class="project-details">
+
+                            <h4>
+                                {{ project.name }}
+                            </h4>
+
+                            <span>
+                                {{ project.project_type }}
+                                ·
+                                {{ project.methodology }}
+                            </span>
+
+                        </div>
+
+                        <div class="project-progress">
+
+                            <div class="progress-label">
+                                0%
+                            </div>
+
+                            <div class="progress-bar">
+                                <div class="progress purple-progress" style="width: 0%"></div>
+                            </div>
+
+                        </div>
+
+                        <span class="status"
+                            [class.in-progress]="project.status === 'Active' || project.status === 'Planning' || project.status === 'On Hold'"
+                            [class.completed]="project.status === 'On hold'">
+                            {{ project.status }}
+                        </span>
+
+                    </div>
+                </div>
+                <!-- AI ACTIONS -->
+                <div class="card ai-card">
+                    <div class="card-header">
+                        <div>
+                            <h3>
+                                ✦ AI Quick Actions
+                            </h3>
+                            <p>
+                                Let AI help you move faster
+                            </p>
+                        </div>
+                    </div>
+                    <div class="ai-actions">
+                        <button class="ai-action" routerLink="/generate-project-plan">
+                            <div class="action-icon">
+                                ✦
+                            </div>
+                            <div>
+                                <strong>
+                                    Generate Project Plan
+                                </strong>
+                                <span>
+                                    Turn an idea into a complete plan
+                                </span>
+                            </div>
+                            <span class="action-arrow">
+                                ↗
+                            </span>
+                        </button>
+                        <!-- <button class="ai-action">
+                            <div class="action-icon">
+                                ✓
+                            </div>
+                            <div>
+                                <strong>
+                                    Generate Tasks
+                                </strong>
+                                <span>
+                                    Convert requirements into tasks
+                                </span>
+                            </div>
+                            <span class="action-arrow">
+                                ↗
+                            </span>
+                        </button> -->
+                        <button class="ai-action" routerLink="/meetings">
+                            <div class="action-icon">
+                                ♬
+                            </div>
+                            <div>
+                                <strong>
+                                    Summarize Meeting
+                                </strong>
+                                <span>
+                                    Get key points and action items
+                                </span>
+                            </div>
+                            <span class="action-arrow">
+                                ↗
+                            </span>
+                        </button>
+                        <button class="ai-action" routerLink="/ai-assistant">
+                            <div class="action-icon">
+                                ▤
+                            </div>
+                            <div>
+                                <strong>
+                                    Ask Project Documents
+                                </strong>
+                                <span>
+                                    Get answers using RAG
+                                </span>
+                            </div>
+                            <span class="action-arrow">
+                                ↗
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+            <!-- ================= BOTTOM GRID ================= -->
+            <section class="bottom-grid">
+                <!-- UPCOMING TASKS -->
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3>
+                                Upcoming Tasks
+                            </h3>
+                            <p>
+                                Tasks that need your attention
+                            </p>
+                        </div>
+                        <button class="view-button" type="button" routerLink="/tasks">
+                            View all
+                        </button>
+                    </div>
+                    <div class="task-list">
+                        @if (upcomingTasks.length > 0) {
+                        @for (task of upcomingTasks; track task.id) {
+                        <div class="task">
+                            <div class="task-check"></div>
+                            <div class="task-info">
+                                <strong>
+                                    {{ task.title }}
+                                </strong>
+                                <span>
+                                    {{ task.project_name || 'Project' }}
+                                    ·
+                                    {{ getDueText(task.due_date) }}
+                                </span>
+                            </div>
+                            <span class="priority" [class.high]="task.priority === 'High'"
+                                [class.medium]="task.priority === 'Medium'" [class.low]="task.priority === 'Low'">
+                                {{ task.priority }}
+                            </span>
+                        </div>
+                        }
+                        } @else {
+                        <div class="empty-state">
+                            No upcoming tasks
+                        </div>
+                        }
+                    </div>
+                </div>
+                <!-- RECENT ACTIVITY -->
+            </section>
+        </div>
+    </main>
+</div>

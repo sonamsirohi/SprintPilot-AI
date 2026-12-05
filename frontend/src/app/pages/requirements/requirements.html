@@ -1,0 +1,397 @@
+<div class="requirements-page">
+  <app-sidebar></app-sidebar>
+  <main class="main">
+    <app-topbar></app-topbar>
+    <div class="content">
+      <!-- PAGE HEADER -->
+      <section class="page-header">
+        <div>
+          <h1>
+            Requirements
+          </h1>
+          <p>
+            Define, manage and transform project requirements into actionable tasks.
+          </p>
+        </div>
+        <div class="header-actions">
+          <select class="project-select" [(ngModel)]="selectedProjectId" (ngModelChange)="onProjectChange()">
+            <option [ngValue]="null">
+              Select Project
+            </option>
+            @for (project of projects; track project.id) {
+            <option [ngValue]="project.id">
+              {{ project.name }}
+            </option>
+            }
+          </select>
+          <button class="primary-button" type="button" routerLink="/add-requirements">
+            + Add Requirement
+          </button>
+        </div>
+      </section>
+      <!-- AI BANNER -->
+      <section class="ai-banner">
+        <div class="ai-banner-icon">
+          ✦
+        </div>
+        <div class="ai-banner-content">
+          <strong>
+            Turn requirements into tasks with AI
+          </strong>
+          <span>
+            Select a requirement and let SprintPilot AI
+            break it down into actionable tasks automatically.
+          </span>
+        </div>
+        <button class="ai-button">
+          ✦ Try AI
+        </button>
+      </section>
+      <!-- STATS -->
+      <section class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon purple">
+            ☷
+          </div>
+          <div>
+            <span>
+              TOTAL REQUIREMENTS
+            </span>
+            <strong>
+              {{ totalRequirements }}
+            </strong>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon blue">
+            ◷
+          </div>
+          <div>
+            <span>
+              IN PROGRESS
+            </span>
+            <strong>
+              {{ inProgressCount }}
+            </strong>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green">
+            ✓
+          </div>
+          <div>
+            <span>
+              COMPLETED
+            </span>
+            <strong>
+              {{ completedCount }}
+            </strong>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon orange">
+            ⚠
+          </div>
+          <div>
+            <span>
+              NEEDS REVIEW
+            </span>
+            <strong>
+              {{ needsReviewCount }}
+            </strong>
+          </div>
+        </div>
+      </section>
+      <!-- FILTER BAR -->
+      <section class="filter-bar">
+        <div class="tabs">
+          <button class="tab" [class.active]="selectedStatus === 'All'" (click)="onStatusChange('All')">
+            All
+          </button>
+          <button class="tab" [class.active]="selectedStatus === 'Draft'" (click)="onStatusChange('Draft')">
+            Draft
+          </button>
+          <button class="tab" [class.active]="selectedStatus === 'In Progress'" (click)="onStatusChange('In Progress')">
+            In Progress
+          </button>
+          <button class="tab" [class.active]="selectedStatus === 'Completed'" (click)="onStatusChange('Completed')">
+            Completed
+          </button>
+        </div>
+        <div class="filters">
+          <input type="text" placeholder="Search requirements..." [(ngModel)]="searchTerm" (ngModelChange)="onSearch()"
+            class="requirement-search" />
+          <select class="filter-button" [(ngModel)]="selectedPriority" (ngModelChange)="onPriorityChange($event)">
+            <option value="All">
+              Priority
+            </option>
+            <option value="High">
+              High
+            </option>
+            <option value="Medium">
+              Medium
+            </option>
+            <option value="Low">
+              Low
+            </option>
+          </select>
+        </div>
+      </section>
+      <!-- REQUIREMENTS TABLE -->
+      <section class="requirements-card">
+        <div class="table-header">
+          <div>
+            <strong>
+              Project Requirements
+            </strong>
+            <span>
+              {{ filteredRequirements.length }}
+              requirements
+            </span>
+          </div>
+          <div class="view-buttons">
+            <button class="view active">
+              ▤
+            </button>
+            <button class="view">
+              ▦
+            </button>
+          </div>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>
+                  REQUIREMENT
+                </th>
+                <th>
+                  PRIORITY
+                </th>
+                <th>
+                  STATUS
+                </th>
+                <th>
+                  TASKS
+                </th>
+                <th>
+                  AI
+                </th>
+                <th>
+                  ACTION
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (
+              requirement of filteredRequirements;
+              track requirement.id
+              ) {
+              <tr>
+                <!-- REQUIREMENT -->
+                <td>
+                  <div class="requirement-info">
+                    <div class="requirement-icon">
+                      ☷
+                    </div>
+                    <div>
+                      <strong>
+                        {{ requirement.title }}
+                      </strong>
+                      <span>
+                        {{ requirement.requirement_code }}
+                      </span>
+                      <p>
+                        {{ requirement.description }}
+                      </p>
+                    </div>
+                  </div>
+                </td>
+                <!-- PRIORITY -->
+                <td>
+                  <span class="priority" [class.high]="requirement.priority === 'High'"
+                    [class.medium]="requirement.priority === 'Medium'">
+                    ● {{ requirement.priority }}
+                  </span>
+                </td>
+                <!-- STATUS -->
+                <td>
+                  <span class="status" [class.completed]="requirement.status === 'Completed'"
+                    [class.progress]="requirement.status === 'In Progress'"
+                    [class.draft]="requirement.status === 'Draft'">
+                    {{ requirement.status }}
+                  </span>
+                </td>
+                <!-- TASK COUNT -->
+                <td>
+                  <span class="task-count">
+                    {{ requirement.tasks }}
+                  </span>
+                </td>
+                <!-- AI -->
+                <td>
+                  <button class="generate-button" type="button" [disabled]="
+                        requirement.tasks_generated ||
+                        generatingRequirementId === requirement.id
+                      " (click)="generateTasks(requirement)">
+                    @if (
+                    generatingRequirementId === requirement.id
+                    ) {
+                    Generating...
+                    }
+                    @else if (
+                    requirement.tasks_generated
+                    ) {
+                    ✓ Tasks Generated
+                    }
+                    @else {
+                    ✦ Generate Tasks
+                    }
+                  </button>
+                </td>
+                <!-- ACTION -->
+                <td>
+                  <div class="action-menu-wrapper">
+                    <button class="more-button" type="button" (click)="toggleActionMenu(requirement.id)">
+                      ⋯
+                    </button>
+                    @if (
+                    openActionMenuId === requirement.id
+                    ) {
+                    <div class="action-menu">
+                      <button type="button" class="action-menu-item" (click)="viewGeneratedTasks(requirement)">
+                        <span>
+                          ◉
+                        </span>
+                        View Tasks
+                      </button>
+                    </div>
+                    }
+                  </div>
+                </td>
+              </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        <!-- PAGINATION -->
+        <div class="pagination">
+          <span>
+            Showing
+            {{ filteredRequirements.length }}
+            of
+            {{ requirements.length }}
+            requirements
+          </span>
+        </div>
+      </section>
+    </div>
+  </main>
+  <!-- GENERATED TASKS MODAL -->
+  @if (showTasksModal) {
+  <div class="tasks-modal-overlay" (click)="closeTasksModal()">
+    <div class="tasks-modal" (click)="$event.stopPropagation()">
+      <!-- MODAL HEADER -->
+      <div class="tasks-modal-header">
+        <div>
+          <h2>
+            Generated Tasks
+          </h2>
+          @if (selectedRequirement) {
+          <p>
+            {{ selectedRequirement.title }}
+            <span>
+              •
+            </span>
+            {{
+            selectedRequirement.requirement_code ||
+            selectedRequirement.id
+            }}
+          </p>
+          }
+        </div>
+        <button type="button" class="close-modal-button" (click)="closeTasksModal()">
+          ×
+        </button>
+      </div>
+      <!-- MODAL BODY -->
+      <div class="tasks-modal-body">
+        @if (loadingGeneratedTasks) {
+        <div class="tasks-loading">
+          <div class="loading-spinner"></div>
+          <span>
+            Loading tasks...
+          </span>
+        </div>
+        }
+        @else if (generatedTasks.length === 0) {
+        <div class="no-tasks">
+          <div class="no-tasks-icon">
+            ☷
+          </div>
+          <strong>
+            No tasks found
+          </strong>
+          <p>
+            No tasks have been generated for this requirement yet.
+          </p>
+        </div>
+        }
+        @else {
+        <div class="tasks-summary">
+          <span>
+            {{ generatedTasks.length }}
+            tasks generated
+          </span>
+        </div>
+        <div class="generated-task-list">
+          @for (
+          task of generatedTasks;
+          track task.id
+          ) {
+          <div class="generated-task-card">
+            <div class="task-main">
+              <div class="task-number">
+                {{ $index + 1 }}
+              </div>
+              <div class="task-content">
+                <strong>
+                  {{ task.title }}
+                </strong>
+                @if (task.description) {
+                <p>
+                  {{ task.description }}
+                </p>
+                }
+                <div class="task-meta">
+                  <span class="task-status" [class.completed]="task.status === 'Completed'"
+                    [class.progress]="task.status === 'In Progress'">
+                    {{ task.status }}
+                  </span>
+                  <span class="task-priority">
+                    {{ task.priority }}
+                  </span>
+                  @if (task.story_points) {
+                  <span class="story-points">
+                    {{ task.story_points }}
+                    points
+                  </span>
+                  }
+                </div>
+              </div>
+            </div>
+          </div>
+          }
+        </div>
+        }
+      </div>
+      <!-- MODAL FOOTER -->
+      <div class="tasks-modal-footer">
+        <button type="button" class="close-tasks-button" (click)="closeTasksModal()">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+  }
+</div>

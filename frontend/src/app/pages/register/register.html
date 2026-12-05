@@ -1,0 +1,117 @@
+<div class="register-page">
+    <!-- LEFT SIDE -->
+    <div class="register-left">
+        <div class="brand">
+            <span class="brand-icon">✦</span>
+            <span>SprintPilot <strong>AI</strong></span>
+        </div>
+        <div class="left-content">
+            <div class="ai-badge">✦ AI-Powered Project Management</div>
+            <h1>Start building
+                <br />
+                <span>smarter projects.</span>
+            </h1>
+            <p>
+                Create your workspace and use AI to plan projects,
+                generate tasks, summarize meetings and get answers
+                from your project documents.
+            </p>
+            <div class="register-features">
+                <div class="feature">
+                    <div class="feature-icon">✦</div>
+                    <div>
+                        <h3>Generate project plans</h3>
+                        <p>Turn ideas into structured project plans.</p>
+                    </div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">✓</div>
+                    <div>
+                        <h3>Convert requirements into tasks</h3>
+                        <p>Let AI break requirements into actionable work.</p>
+                    </div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">⌁</div>
+                    <div>
+                        <h3>Ask your project documents</h3>
+                        <p>Get intelligent answers using RAG.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="copyright-left"> © 2026 SprintPilot AI </div>
+    </div>
+    <!-- RIGHT SIDE -->
+    <div class="register-right">
+        <div class="register-card">
+            <!-- MOBILE BRAND -->
+            <div class="mobile-brand">
+                <span>✦</span>
+                SprintPilot <strong>AI</strong>
+            </div>
+            <!-- HEADING -->
+            <div class="register-heading">
+                <h2>Create your account</h2>
+                <p>
+                    Get started with your AI-powered workspace.
+                </p>
+            </div>
+            <!-- GOOGLE -->
+            <button type="button" class="google-btn">
+                <span class="google-icon">G</span>
+                Continue with Google
+            </button>
+            <!-- DIVIDER -->
+            <div class="divider">
+                <span>or continue with email</span>
+            </div>
+            <!-- NAME -->
+            <div class="form-group">
+                <label for="name">Full name</label>
+                <input id="name" type="text" placeholder="Enter your full name" [(ngModel)]="name"/>
+            </div>
+            <!-- EMAIL -->
+            <div class="form-group">
+                <label for="email">Email address</label>
+                <input id="email" type="email" placeholder="you@example.com" [(ngModel)]="email"/>
+            </div>
+            <!-- PASSWORD -->
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="password-input">
+                    <input id="password" type="password" placeholder="Create a password" [(ngModel)]="password"/>
+                    <button type="button" class="show-password">◉</button>
+                </div>
+                <div class="password-hint">Use at least 8 characters.</div>
+            </div>
+            <!-- CONFIRM PASSWORD -->
+            <div class="form-group">
+                <label for="confirmPassword">Confirm password</label>
+                <input id="confirmPassword" type="password" placeholder="Confirm your password" [(ngModel)]="confirmPassword"/>
+            </div>
+            <!-- TERMS -->
+            <div class="terms-checkbox">
+                <label>
+                    <input type="checkbox" />
+                    <span>
+                        I agree to the
+                        <a href="#">Terms of Service</a>
+                        and
+                        <a href="#">Privacy Policy</a>.
+                    </span>
+                </label>
+            </div>
+            <!-- CREATE ACCOUNT -->
+            <button type="button" class="register-btn" (click)="register()">
+                Create Account
+                <span>→</span>
+            </button>
+            <!-- LOGIN -->
+            <div class="login-link">
+                Already have an account?
+                <a routerLink="/login">Sign in</a>
+            </div>
+        </div>
+    </div>
+</div>

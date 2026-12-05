@@ -1,0 +1,395 @@
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+.topbar {
+  min-height: 72px;
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 14px 28px;
+  background: #fff;
+  border-bottom: 1px solid #ececf0;
+}
+
+.topbar-left h2 {
+  margin: 0;
+  color: #24242b;
+  font-size: 21px;
+  font-weight: 650;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 20px;
+}
+
+.search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-box input {
+  box-sizing: border-box;
+  width: 260px;
+  height: 40px;
+  padding: 0 62px 0 36px;
+  border: 1px solid #e4e4e9;
+  border-radius: 8px;
+  outline: none;
+  background: #fafafd;
+  color: #292932;
+  font-size: 13px;
+}
+
+.search-box input:focus {
+  border-color: #bcb5ee;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(238, 236, 255, 0.8);
+}
+
+.search-icon {
+  position: absolute;
+  left: 12px;
+  z-index: 1;
+  color: #777782;
+  font-size: 22px;
+  pointer-events: none;
+}
+
+.shortcut {
+  position: absolute;
+  right: 10px;
+  color: #92929c;
+  font-size: 11px;
+  pointer-events: none;
+}
+
+.search-results {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: 320px;
+  max-height: 360px;
+  overflow-y: auto;
+  padding: 6px;
+  background: #fff;
+  border: 1px solid #e5e5eb;
+  border-radius: 10px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+  z-index: 1100;
+}
+
+.search-result {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 11px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.search-result:hover {
+  background: #f4f2ff;
+}
+
+.result-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background: #eeecff;
+  color: #554f80;
+  font-size: 17px;
+}
+
+.result-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.result-details strong {
+  color: #292932;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.result-details small {
+  color: #898994;
+  font-size: 11px;
+}
+
+.no-results {
+  padding: 20px 10px;
+  color: #777782;
+  font-size: 13px;
+  text-align: center;
+}
+
+.notification {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #646470;
+  font-size: 21px;
+  cursor: pointer;
+}
+
+.notification:hover {
+  background: #f5f4fa;
+}
+
+.notification-dot {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 7px;
+  height: 7px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #ef5350;
+}
+
+.notification-panel {
+  position: absolute;
+  top: 62px;
+  right: 200px;
+  z-index: 1200;
+  width: 260px;
+  padding: 18px;
+  border: 1px solid #e6e6eb;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+}
+
+.notification-panel strong {
+  color: #282830;
+  font-size: 14px;
+}
+
+.notification-panel p {
+  margin: 10px 0 0;
+  color: #777782;
+  font-size: 13px;
+}
+
+.profile-container {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.profile:hover {
+  background: #f7f6fb;
+}
+
+.profile-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #eeecff;
+  color: #514b79;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.profile-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 150px;
+}
+
+.profile-info strong {
+  overflow: hidden;
+  color: #292932;
+  font-size: 13px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.profile-info span {
+  overflow: hidden;
+  color: #888893;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.profile-arrow {
+  margin-left: 4px;
+  color: #858590;
+  font-size: 10px;
+}
+
+.profile-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 1200;
+  width: 220px;
+  padding: 6px;
+  border: 1px solid #e5e5eb;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+}
+
+.profile-menu-header {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px;
+  border-bottom: 1px solid #eeeef2;
+}
+
+.profile-menu-header strong {
+  color: #292932;
+  font-size: 13px;
+}
+
+.profile-menu-header small {
+  overflow-wrap: anywhere;
+  color: #858590;
+  font-size: 11px;
+}
+
+.profile-menu > button {
+  display: block;
+  width: 100%;
+  padding: 11px 12px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #393943;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.profile-menu > button:hover {
+  background: #f5f4fa;
+}
+
+.profile-menu > button.logout-button {
+  color: #c43c3c;
+}
+
+@media (max-width: 900px) {
+  .topbar {
+    padding: 12px 18px;
+  }
+
+  .topbar-right {
+    gap: 10px;
+  }
+
+  .search-box input {
+    width: 200px;
+  }
+}
+
+@media (max-width: 600px) {
+  .topbar {
+    min-height: 64px;
+    gap: 8px;
+    padding: 10px 12px;
+  }
+
+  .topbar-left h2 {
+    font-size: 17px;
+  }
+
+  .topbar-right {
+    gap: 6px;
+  }
+
+  .search-box input {
+    width: 40px;
+    padding: 0;
+    color: transparent;
+    cursor: pointer;
+  }
+
+  .search-box input:focus {
+    position: absolute;
+    top: 48px;
+    right: 0;
+    width: min(280px, 80vw);
+    padding: 0 62px 0 36px;
+    color: #292932;
+  }
+
+  .search-box input:focus ~ .shortcut {
+    display: block;
+    top: 62px;
+  }
+
+  .shortcut {
+    display: none;
+  }
+
+  .search-results {
+    left: auto;
+    right: 0;
+    top: 48px;
+    width: min(300px, 85vw);
+  }
+
+  .profile-info,
+  .profile-arrow {
+    display: none;
+  }
+
+  .notification-panel {
+    right: 12px;
+  }
+}

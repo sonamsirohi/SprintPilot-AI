@@ -1,0 +1,357 @@
+<div class="tasks-page">
+    <!-- ================= SIDEBAR ================= -->
+    <app-sidebar></app-sidebar>
+    <!-- ================= MAIN ================= -->
+    <main class="main">
+        <!-- TOPBAR -->
+        <app-topbar></app-topbar>
+        <!-- ================= CONTENT ================= -->
+        <div class="content">
+            <!-- HEADER -->
+            <section class="page-header">
+                <div>
+                    <h1> Tasks</h1>
+                    <p>Organize, track and manage your project tasks.</p>
+                </div>
+                <button class="create-button" routerLink="/new-task">
+                    <span>+</span>
+                    New Task
+                </button>
+            </section>
+            <!-- ================= SUMMARY ================= -->
+            <section class="summary">
+                <div class="summary-card">
+                    <div class="summary-icon purple"> ✓ </div>
+                    <div>
+                        <strong>{{ totalTasks }}</strong>
+                        <span>Total Tasks</span>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-icon blue">◷</div>
+                    <div>
+                        <strong> {{ inProgressTasks }} </strong>
+                        <span>In Progress</span>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-icon green"> ✓</div>
+                    <div>
+                        <strong> {{ completedTasks }} </strong>
+                        <span> Completed</span>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-icon red">!</div>
+                    <div>
+                        <strong> {{ dueSoonTasks }} </strong>
+                        <span>Due Soon</span>
+                    </div>
+                </div>
+            </section>
+            <!-- ================= TOOLBAR ================= -->
+           <section class="toolbar">
+
+    <!-- SEARCH -->
+    <div class="task-search">
+        <span>⌕</span>
+
+        <input
+            type="text"
+            placeholder="Search tasks..."
+            [(ngModel)]="searchText"
+            (input)="onSearchChange()"
+        />
+    </div>
+
+    <!-- STATUS -->
+    <select
+        class="filter-button"
+        [(ngModel)]="selectedStatus"
+        (change)="onStatusChange()"
+    >
+        <option value="All Status">
+            All Status
+        </option>
+
+        <option value="To Do">
+            To Do
+        </option>
+
+        <option value="In Progress">
+            In Progress
+        </option>
+
+        <option value="Completed">
+            Completed
+        </option>
+
+        <option value="Done">
+            Done
+        </option>
+    </select>
+
+    <!-- PROJECT -->
+    <select
+        class="filter-button"
+        [(ngModel)]="selectedProject"
+        (change)="onProjectChange()"
+    >
+        <option value="All Projects">
+            All Projects
+        </option>
+
+        @for (
+            project of projectOptions;
+            track project
+        ) {
+            <option [value]="project">
+                {{ project }}
+            </option>
+        }
+    </select>
+
+    <!-- PRIORITY -->
+    <select
+        class="filter-button"
+        [(ngModel)]="selectedPriority"
+        (change)="onPriorityChange()"
+    >
+        <option value="Priority">
+            Priority
+        </option>
+
+        <option value="High">
+            High
+        </option>
+
+        <option value="Medium">
+            Medium
+        </option>
+
+        <option value="Low">
+            Low
+        </option>
+    </select>
+
+    <!-- SORT -->
+    <select
+        class="sort-button"
+        [(ngModel)]="sortOption"
+        (change)="onSortChange()"
+    >
+        <option value="Default">
+            ⇅ Sort
+        </option>
+
+        <option value="Newest">
+            Newest
+        </option>
+
+        <option value="Oldest">
+            Oldest
+        </option>
+
+        <option value="Title A-Z">
+            Title A-Z
+        </option>
+
+        <option value="Title Z-A">
+            Title Z-A
+        </option>
+
+        <option value="Priority High-Low">
+            Priority High-Low
+        </option>
+
+        <option value="Priority Low-High">
+            Priority Low-High
+        </option>
+
+        <option value="Due Date">
+            Due Date
+        </option>
+    </select>
+
+</section>
+            <!-- ================= TASK TABLE ================= -->
+            <section class="task-container">
+                <div class="task-table-header">
+                    <div class="task-check"></div>
+                    <div class="task-name-heading"> Task </div>
+                    <div>Project</div>
+                    <div>Priority</div>
+                    <div>Status</div>
+                    <div>Assignee</div>
+                    <div>Due Date</div>
+                </div>
+                @for (task of paginatedTasks; track task.id) {
+                <div class="task-row">
+                    <!-- CHECKBOX -->
+                    <div class="task-check">
+                        <input type="checkbox" [checked]="task.status === 'Done'">
+                    </div>
+                    <!-- TASK -->
+                    <div class="task-name">
+                        <strong>
+                            {{ task.title }}
+                        </strong>
+                        <span>
+                            {{ task.type }}
+                        </span>
+                    </div>
+                    <!-- PROJECT -->
+                    <div class="project-name">
+                        <span class="project-dot"></span>
+                        {{ task.project }}
+                    </div>
+                    <!-- PRIORITY -->
+                    <div>
+                        <span class="priority" [class]="task.priority.toLowerCase()">
+                            {{ task.priority }}
+                        </span>
+                    </div>
+                    <!-- STATUS -->
+                    <div>
+                        <span class="status" [class]="task.status
+                  .toLowerCase()
+                  .replace(' ', '-')">
+                            {{ task.status }}
+                        </span>
+                    </div>
+                    <!-- ASSIGNEE -->
+                    <div>
+                        <div class="assignee">
+                            {{ task.assignee }}
+                        </div>
+                    </div>
+                    <!-- DUE DATE -->
+                    <div class="due-date">
+                        {{ task.dueDate }}
+                    </div>
+                </div>
+                }
+            </section>
+            <!-- ================= PAGINATION ================= -->
+
+@if (totalPages > 0) {
+
+<section class="pagination">
+
+    <div class="pagination-info">
+
+        Showing
+
+        <strong>
+            {{
+                ((currentPage - 1) * itemsPerPage) + 1
+            }}
+        </strong>
+
+        -
+
+        <strong>
+            {{
+                Math.min(
+                    currentPage * itemsPerPage,
+                    totalFilteredTasks
+                )
+            }}
+        </strong>
+
+        of
+
+        <strong>
+            {{ totalFilteredTasks }}
+        </strong>
+
+        tasks
+
+    </div>
+
+
+    <div class="pagination-controls">
+
+        <!-- PREVIOUS -->
+
+        <button
+            type="button"
+            class="page-button previous"
+            [disabled]="currentPage === 1"
+            (click)="previousPage()"
+        >
+            ←
+            Previous
+        </button>
+
+
+        <!-- PAGE NUMBERS -->
+
+        @for (
+    page of pageNumbers;
+    track $index
+) {
+
+    @if (page === '...') {
+
+        <span class="page-dots">
+            ...
+        </span>
+
+    } @else {
+
+        <button
+            type="button"
+            class="page-number"
+            [class.active]="currentPage === page"
+            (click)="goToPage(+page)"
+        >
+            {{ page }}
+        </button>
+
+    }
+
+}
+
+
+        <!-- NEXT -->
+
+        <button
+            type="button"
+            class="page-button next"
+            [disabled]="
+                currentPage === totalPages
+            "
+            (click)="nextPage()"
+        >
+            Next
+            →
+        </button>
+
+    </div>
+
+</section>
+
+}
+            <!-- ================= AI BANNER ================= -->
+            <!-- <section class="ai-banner">
+                <div class="ai-icon">
+                    ✦
+                </div>
+                <div class="ai-content">
+                    <h3>
+                        Let AI create your tasks
+                    </h3>
+                    <p>
+                        Describe your requirements and SprintPilot AI
+                        will break them into actionable tasks automatically.
+                    </p>
+                </div>
+                <button class="ai-button">
+                    ✦
+                    Generate Tasks with AI
+                </button>
+            </section> -->
+        </div>
+    </main>
+</div>

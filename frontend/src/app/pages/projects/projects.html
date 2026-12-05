@@ -1,0 +1,182 @@
+<div class="projects-page">
+    <!-- ================= SIDEBAR ================= -->
+    <app-sidebar></app-sidebar>
+    <!-- ================= MAIN ================= -->
+    <main class="main">
+        <!-- TOPBAR -->
+        <app-topbar></app-topbar>
+        <!-- ================= CONTENT ================= -->
+        <div class="content">
+            <!-- PAGE HEADER -->
+            <section class="page-header">
+                <div>
+                    <h1>
+                        Projects
+                    </h1>
+                    <p>
+                        Manage and track all your projects in one place.
+                    </p>
+                </div>
+                <button class="create-button" routerLink="/create-project">
+                    <span>+</span>
+                    New Project
+                </button>
+            </section>
+            <!-- ================= TOOLBAR ================= -->
+            <section class="toolbar">
+                <!-- SEARCH -->
+                <div class="project-search">
+                    <span>
+                        ⌕
+                    </span>
+                    <input type="text" placeholder="Search projects..." />
+                </div>
+                <!-- FILTERS -->
+                <div class="filters">
+
+                    <button [class.selected]="selectedFilter === 'All'" (click)="setFilter('All')">
+                        All
+                    </button>
+
+                    <button [class.selected]="selectedFilter === 'Active'" (click)="setFilter('Active')">
+                        Active
+                    </button>
+
+                    <button [class.selected]="selectedFilter === 'Planning'" (click)="setFilter('Planning')">
+                        Planning
+                    </button>
+
+                    <button [class.selected]="selectedFilter === 'On Hold'" (click)="setFilter('On Hold')">
+                        On Hold
+                    </button>
+
+                </div>
+                <button class="sort-button">
+                    ⇅
+                    Sort
+                </button>
+            </section>
+            <!-- ================= PROJECT SUMMARY ================= -->
+
+            <section class="summary">
+                <div>
+                    <strong>{{ projects.length }}</strong>
+                    <span>Projects</span>
+                </div>
+
+                <div>
+                    <strong>42</strong>
+                    <span>Active Tasks</span>
+                </div>
+
+                <div>
+                    <strong>16</strong>
+                    <span>AI Actions</span>
+                </div>
+
+                <div>
+                    <strong>3</strong>
+                    <span>Due This Week</span>
+                </div>
+            </section>
+            <!-- ================= PROJECT GRID ================= -->
+            <section class="project-grid">
+                @for (project of filteredProjects; track project.id) {
+                <div class="project-card">
+                    <!-- CARD TOP -->
+                    <div class="project-card-top">
+                        <div class="project-logo" [class]="project.color">
+                            {{ project.initials }}
+                        </div>
+                        <button class="more-button">
+                            ⋯
+                        </button>
+                    </div>
+                    <!-- PROJECT INFO -->
+                    <div class="project-info">
+                        <div class="project-title-row">
+                            <h3>
+                                {{ project.name }}
+                            </h3>
+                            @if (project.ai) {
+                            <span class="ai-tag">
+                                ✦ AI
+                            </span>
+                            }
+                        </div>
+                        <p>
+                            {{ project.description }}
+                        </p>
+                    </div>
+                    <!-- TAG -->
+                    <div class="project-type">
+                        <span>
+                            {{ project.type }}
+                        </span>
+                    </div>
+                    <!-- PROGRESS -->
+                    <div class="progress-section">
+                        <div class="progress-header">
+                            <span>
+                                Progress
+                            </span>
+                            <strong>
+                                {{ project.progress }}%
+                            </strong>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress" [class]="project.color" [style.width.%]="project.progress">
+                            </div>
+                        </div>
+                    </div>
+                    <!-- CARD FOOTER -->
+                    <div class="project-footer">
+                        <div class="members">
+                            @for (member of project.members; track member) {
+                            <div class="member">
+                                {{ member }}
+                            </div>
+                            }
+                        </div>
+                        <div class="project-status">
+                            <span class="status" [class]="project.status
+                    .toLowerCase()
+                    .replace(' ', '-')">
+                                {{ project.status }}
+                            </span>
+                        </div>
+                    </div>
+                    <!-- BOTTOM -->
+                    <div class="project-bottom">
+                        <span>
+                            ✓ {{ project.tasks }} tasks
+                        </span>
+                        <span>
+                            ◷ {{ project.dueDate }}
+                        </span>
+                    </div>
+                </div>
+                }
+            </section>
+            <!-- ================= AI PROJECT CREATOR ================= -->
+            <section class="ai-project-banner">
+                <div class="ai-banner-icon">
+                    ✦
+                </div>
+                <div class="ai-banner-content">
+                    <h3>
+                        Create a project with AI
+                    </h3>
+                    <p>
+                        Describe your project idea and SprintPilot AI
+                        will generate the project plan, milestones and tasks for you.
+                    </p>
+                </div>
+                <button class="ai-create-button">
+                    ✦
+                    Generate with AI
+                </button>
+            </section>
+        </div>
+    </main>
+</div>

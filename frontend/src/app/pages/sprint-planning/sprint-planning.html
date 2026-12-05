@@ -1,0 +1,237 @@
+<div class="sprint-page">
+  <!-- ================= SIDEBAR ================= -->
+  <app-sidebar></app-sidebar>
+  <!-- ================= MAIN ================= -->
+  <main class="main">
+    <!-- TOPBAR -->
+    <app-topbar></app-topbar>
+    <!-- ================= CONTENT ================= -->
+    <div class="content">
+      <!-- PAGE HEADER -->
+      <section class="page-header">
+        <div>
+          <h1> Sprint Planning </h1>
+          <p> Plan your sprint, assign work and track progress. </p>
+        </div>
+        <div class="header-actions">
+          <button class="secondary-button" routerLink="/sprint-settings">⚙ Sprint Settings </button>
+          <button class="create-button" routerLink="/new-sprint">+ Start New Sprint</button>
+        </div>
+      </section>
+      <!-- ================= SPRINT INFO ================= -->
+      <section class="sprint-info">
+        <div class="sprint-main">
+          <div class="sprint-icon">⚡</div>
+          <div>
+            <span class="sprint-label"> CURRENT SPRINT </span>
+            <h2>  {{ currentSprint?.name || 'No Active Sprint' }} </h2>
+            <p> {{ getSprintDateRange() }} </p>
+          </div>
+        </div>
+        <div class="sprint-progress">
+          <div class="progress-header">
+            <span> Sprint Progress</span>
+            <strong> {{ getSprintProgress() }}% </strong>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" [style.width.%]="getSprintProgress()"></div>
+          </div>
+          <span class="progress-text"> {{ getCompletedTaskCount() }} of {{ getSprintTaskCount() }} tasks completed </span>
+        </div>
+        <div class="sprint-stats">
+          <div>
+            <strong> {{ getSprintStoryPoints() }} </strong>
+            <span> Story Points </span>
+          </div>
+          <div>
+            <strong> {{ getCompletedStoryPoints() }} </strong>
+            <span> Completed </span>
+          </div>
+          <div>
+            <strong> {{ getDaysLeft() }} </strong>
+            <span> Days Left </span>
+          </div>
+        </div>
+      </section>
+      <!-- ================= AI SPRINT PLANNER ================= -->
+      <section class="ai-planner">
+        <div class="ai-planner-icon"> ✦ </div>
+        <div class="ai-planner-content">
+          <span> AI SPRINT PLANNER</span>
+          <h3> Let AI plan your sprint </h3>
+          <p>
+            Analyze your backlog, team capacity and priorities
+            to automatically suggest the best tasks for this sprint.
+          </p>
+        </div>
+        <button class="ai-plan-button"> ✦ Generate Sprint Plan </button>
+      </section>
+      <!-- ================= BACKLOG + SPRINT ================= -->
+      <div class="planning-grid">
+        <!-- BACKLOG -->
+        <section class="planning-card">
+          <div class="card-header">
+            <div>
+              <h3> Product Backlog</h3>
+              <span> {{ backlogTasks.length }} available tasks </span>
+            </div>
+            <button class="small-button"  routerLink="/new-task"> + Add Task </button>
+          </div>
+          <div class="backlog-list">
+            @for (task of backlogTasks; track task.title) {
+
+  <div class="sprint-task">
+
+    <div
+      class="status-dot"
+      [class.done]="
+        task.status === 'Done' ||
+        task.status === 'Completed'
+      "
+      [class.progress]="
+        task.status === 'In Progress'
+      ">
+    </div>
+
+    <div class="sprint-task-content">
+
+      <strong>
+        {{ task.title }}
+      </strong>
+
+      <span>
+        {{ task.status }}
+      </span>
+
+    </div>
+
+    <span class="points">
+      {{ task.story_points || 0 }}
+    </span>
+
+  </div>
+
+
+            }
+          </div>
+        </section>
+        <!-- SPRINT TASKS -->
+        <section class="planning-card">
+          <div class="card-header">
+            <div>
+              <h3> Sprint Tasks </h3>
+              <span> {{ sprintTasks.length }} tasks · {{ getSprintStoryPoints() }} points</span>
+            </div>
+            <button class="small-button"  [routerLink]="['/sprint-board', currentSprint.id]">View Board </button>
+          </div>
+          <div class="sprint-task-list">
+            @for (task of sprintTasks; track task.title) {
+              <div class="sprint-task">
+                <div
+                  class="status-dot"
+                  [class.done]="task.status === 'Done'"
+                  [class.progress]="task.status === 'In Progress'">
+                </div>
+                <div class="sprint-task-content">
+                  <strong>{{ task.title }}</strong>
+                  <span>{{ task.status }}</span>
+                </div>
+                <span class="points"> {{ task.points }} </span>
+              </div>
+            }
+          </div>
+        </section>
+      </div>
+      <!-- ================= TEAM CAPACITY ================= -->
+      <section class="team-section">
+        <div class="section-title">
+          <div>
+            <h3>Team Capacity</h3>
+            <span> {{ currentSprint?.name || 'No active sprint' }} team workload</span>
+          </div>
+          <button class="small-button"> Manage Team</button>
+        </div>
+        <div class="team-grid">
+      
+          @for (member of teamMembers; track member.id) {
+      
+          <div class="member">
+      
+            <div class="member-avatar">
+              {{ getInitial(member.name) }}
+            </div>
+      
+            <div class="member-info">
+      
+              <strong>
+                {{ member.name }}
+              </strong>
+      
+              <span>
+                {{ member.completedPoints }}
+                /
+                {{ member.plannedPoints }}
+                points
+              </span>
+      
+            </div>
+      
+            <div class="member-progress">
+      
+              <div class="member-progress-fill" [style.width.%]="getMemberCapacity(member)">
+              </div>
+      
+            </div>
+      
+            <span class="capacity">
+              {{ getMemberCapacity(member) }}%
+            </span>
+      
+          </div>
+      
+          }
+      
+        </div>
+      </section>
+      <section class="previous-sprints">
+        <div class="section-title">
+          <div>
+            <h3>Previous Sprints</h3>
+            <span>
+              View your completed and planned sprints
+            </span>
+          </div>
+        </div>
+        <div class="previous-sprint-list">
+          @for (sprint of previousSprints; track sprint.id) {
+          <div class="previous-sprint-card" [class.selected]="selectedSprintId === sprint.id" (click)="selectSprint(sprint)">
+      
+            <div class="previous-sprint-info">
+              <strong>
+                {{ sprint.name }}
+              </strong>
+              <span>
+                {{ formatDate(sprint.start_date) }}
+                –
+                {{ formatDate(sprint.end_date) }}
+              </span>
+            </div>
+            <div class="previous-sprint-status">
+              <span class="status" [class.completed]="sprint.status === 'Completed'"
+                [class.planned]="sprint.status === 'Planned'" [class.active]="sprint.status === 'Active'">
+                {{ sprint.status }}
+              </span>
+            </div>
+          </div>
+          }
+          @if (previousSprints.length === 0) {
+          <div class="no-sprints">
+            No previous sprints available.
+          </div>
+          }
+        </div>
+      
+      </section>
+      </div>
+      </main>
+      </div>

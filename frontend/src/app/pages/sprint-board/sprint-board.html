@@ -1,0 +1,648 @@
+<div class="sprint-board-page">
+
+  <app-sidebar></app-sidebar>
+
+  <main class="main">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+
+      <div class="breadcrumb">
+
+        <span>Sprint Planning</span>
+
+        <span>/</span>
+
+        <strong>Sprint Board</strong>
+
+      </div>
+
+      <div class="topbar-right">
+
+        <div class="search-box">
+
+          <span>⌕</span>
+
+          <input
+            type="text"
+            placeholder="Search..."
+          />
+
+        </div>
+
+        <button class="notification">
+          ♧
+        </button>
+
+        <div class="profile">
+
+          <div class="profile-avatar">
+            S
+          </div>
+
+          <div class="profile-info">
+
+            <strong>Sonam</strong>
+
+            <span>Admin</span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </header>
+
+
+    <!-- CONTENT -->
+    <div class="content">
+
+      <!-- PAGE HEADER -->
+      <div class="page-header">
+
+        <div>
+
+          <button
+            class="back-button"
+            (click)="goBack()"
+          >
+            ← Back to Sprint Planning
+          </button>
+
+          @if (sprint) {
+
+            <h1>
+              {{ sprint.name }}
+            </h1>
+
+            <p>
+              Manage and track tasks for this sprint.
+            </p>
+
+          }
+
+        </div>
+
+        <div class="header-actions">
+
+          <button
+            class="secondary-button"
+            (click)="goBack()"
+          >
+            Sprint Planning
+          </button>
+
+          <button
+            class="create-button"
+            (click)="createTask()"
+          >
+            + Add Task
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <!-- LOADING -->
+      @if (loading) {
+
+        <div class="loading-state">
+
+          <div class="loading-spinner"></div>
+
+          <p>
+            Loading sprint board...
+          </p>
+
+        </div>
+
+      }
+
+
+      @if (!loading && sprint) {
+
+        <!-- SPRINT SUMMARY -->
+        <section class="sprint-summary">
+
+          <div class="summary-main">
+
+            <div class="sprint-icon">
+              ⚡
+            </div>
+
+            <div>
+
+              <span class="summary-label">
+                SPRINT
+              </span>
+
+              <h2>
+                {{ sprint.name }}
+              </h2>
+
+              <p>
+                {{ sprint.start_date }}
+                –
+                {{ sprint.end_date || 'No end date' }}
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <div class="summary-stats">
+
+            <div class="summary-stat">
+
+              <strong>
+                {{ getTotalTasks() }}
+              </strong>
+
+              <span>
+                Total Tasks
+              </span>
+
+            </div>
+
+            <div class="summary-stat">
+
+              <strong>
+                {{ getTotalPoints() }}
+              </strong>
+
+              <span>
+                Story Points
+              </span>
+
+            </div>
+
+            <div class="summary-stat">
+
+              <strong>
+                {{ doneTasks.length }}
+              </strong>
+
+              <span>
+                Completed
+              </span>
+
+            </div>
+
+            <div class="summary-stat">
+
+              <strong>
+                {{ getProgress() }}%
+              </strong>
+
+              <span>
+                Progress
+              </span>
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- PROGRESS -->
+        <section class="progress-section">
+
+          <div class="progress-header">
+
+            <div>
+
+              <strong>
+                Sprint Progress
+              </strong>
+
+              <span>
+                {{ doneTasks.length }}
+                of
+                {{ getTotalTasks() }}
+                tasks completed
+              </span>
+
+            </div>
+
+            <strong>
+              {{ getProgress() }}%
+            </strong>
+
+          </div>
+
+          <div class="progress-bar">
+
+            <div
+              class="progress-fill"
+              [style.width.%]="getProgress()"
+            ></div>
+
+          </div>
+
+        </section>
+
+
+        <!-- BOARD -->
+        <section class="board-section">
+
+          <div class="board-header">
+
+            <div>
+
+              <h3>
+                Sprint Board
+              </h3>
+
+              <span>
+                Track your team's work
+              </span>
+
+            </div>
+
+          </div>
+
+
+          <div class="board">
+
+
+            <!-- TO DO -->
+            <div class="board-column">
+
+              <div class="column-header">
+
+                <div class="column-title">
+
+                  <span class="column-dot todo-dot"></span>
+
+                  <strong>
+                    To Do
+                  </strong>
+
+                  <span class="task-count">
+                    {{ todoTasks.length }}
+                  </span>
+
+                </div>
+
+              </div>
+
+
+              <div class="task-list">
+
+                @if (todoTasks.length === 0) {
+
+                  <div class="empty-column">
+
+                    <span>✓</span>
+
+                    <p>
+                      No tasks
+                    </p>
+
+                  </div>
+
+                }
+
+
+                @for (
+                  task of todoTasks;
+                  track task.id
+                ) {
+
+                  <div class="board-task">
+
+                    <div class="task-top">
+
+                      <span class="task-id">
+                        #{{ task.id }}
+                      </span>
+
+                      <span
+                        class="priority"
+                        [class]="getPriorityClass(task.priority)"
+                      >
+                        {{ task.priority }}
+                      </span>
+
+                    </div>
+
+
+                    <strong class="task-title">
+                      {{ task.title }}
+                    </strong>
+
+
+                    @if (task.description) {
+
+                      <p class="task-description">
+                        {{ task.description }}
+                      </p>
+
+                    }
+
+
+                    <div class="task-bottom">
+
+                      <div class="assignee">
+
+                        <div class="avatar">
+
+                          {{ getInitial(task.assignee_name) }}
+
+                        </div>
+
+                        <span>
+                          {{ task.assignee_name || 'Unassigned' }}
+                        </span>
+
+                      </div>
+
+
+                      @if (task.story_points) {
+
+                        <span class="points">
+                          {{ task.story_points }} pts
+                        </span>
+
+                      }
+
+                    </div>
+
+                  </div>
+
+                }
+
+              </div>
+
+            </div>
+
+
+            <!-- IN PROGRESS -->
+            <div class="board-column">
+
+              <div class="column-header">
+
+                <div class="column-title">
+
+                  <span class="column-dot progress-dot"></span>
+
+                  <strong>
+                    In Progress
+                  </strong>
+
+                  <span class="task-count">
+                    {{ inProgressTasks.length }}
+                  </span>
+
+                </div>
+
+              </div>
+
+
+              <div class="task-list">
+
+                @if (inProgressTasks.length === 0) {
+
+                  <div class="empty-column">
+
+                    <span>◌</span>
+
+                    <p>
+                      No tasks
+                    </p>
+
+                  </div>
+
+                }
+
+
+                @for (
+                  task of inProgressTasks;
+                  track task.id
+                ) {
+
+                  <div class="board-task">
+
+                    <div class="task-top">
+
+                      <span class="task-id">
+                        #{{ task.id }}
+                      </span>
+
+                      <span
+                        class="priority"
+                        [class]="getPriorityClass(task.priority)"
+                      >
+                        {{ task.priority }}
+                      </span>
+
+                    </div>
+
+
+                    <strong class="task-title">
+                      {{ task.title }}
+                    </strong>
+
+
+                    @if (task.description) {
+
+                      <p class="task-description">
+                        {{ task.description }}
+                      </p>
+
+                    }
+
+
+                    <div class="task-bottom">
+
+                      <div class="assignee">
+
+                        <div class="avatar">
+
+                          {{ getInitial(task.assignee_name) }}
+
+                        </div>
+
+                        <span>
+                          {{ task.assignee_name || 'Unassigned' }}
+                        </span>
+
+                      </div>
+
+
+                      @if (task.story_points) {
+
+                        <span class="points">
+                          {{ task.story_points }} pts
+                        </span>
+
+                      }
+
+                    </div>
+
+                  </div>
+
+                }
+
+              </div>
+
+            </div>
+
+
+            <!-- DONE -->
+            <div class="board-column">
+
+              <div class="column-header">
+
+                <div class="column-title">
+
+                  <span class="column-dot done-dot"></span>
+
+                  <strong>
+                    Done
+                  </strong>
+
+                  <span class="task-count">
+                    {{ doneTasks.length }}
+                  </span>
+
+                </div>
+
+              </div>
+
+
+              <div class="task-list">
+
+                @if (doneTasks.length === 0) {
+
+                  <div class="empty-column">
+
+                    <span>✓</span>
+
+                    <p>
+                      No completed tasks
+                    </p>
+
+                  </div>
+
+                }
+
+
+                @for (
+                  task of doneTasks;
+                  track task.id
+                ) {
+
+                  <div class="board-task completed-task">
+
+                    <div class="task-top">
+
+                      <span class="task-id">
+                        #{{ task.id }}
+                      </span>
+
+                      <span
+                        class="priority"
+                        [class]="getPriorityClass(task.priority)"
+                      >
+                        {{ task.priority }}
+                      </span>
+
+                    </div>
+
+
+                    <strong class="task-title">
+                      {{ task.title }}
+                    </strong>
+
+
+                    @if (task.description) {
+
+                      <p class="task-description">
+                        {{ task.description }}
+                      </p>
+
+                    }
+
+
+                    <div class="task-bottom">
+
+                      <div class="assignee">
+
+                        <div class="avatar">
+
+                          {{ getInitial(task.assignee_name) }}
+
+                        </div>
+
+                        <span>
+                          {{ task.assignee_name || 'Unassigned' }}
+                        </span>
+
+                      </div>
+
+
+                      @if (task.story_points) {
+
+                        <span class="points">
+                          {{ task.story_points }} pts
+                        </span>
+
+                      }
+
+                    </div>
+
+                  </div>
+
+                }
+
+              </div>
+
+            </div>
+
+
+          </div>
+
+        </section>
+
+
+        <!-- EMPTY SPRINT -->
+        @if (getTotalTasks() === 0) {
+
+          <section class="empty-sprint">
+
+            <div class="empty-icon">
+              📋
+            </div>
+
+            <h3>
+              No tasks in this sprint
+            </h3>
+
+            <p>
+              Add tasks to this sprint to start tracking
+              your team's work.
+            </p>
+
+            <button
+              class="create-button"
+              (click)="createTask()"
+            >
+              + Create Task
+            </button>
+
+          </section>
+
+        }
+
+      }
+
+    </div>
+
+  </main>
+
+</div>

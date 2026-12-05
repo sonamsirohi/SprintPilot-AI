@@ -1,0 +1,241 @@
+<div class="new-task-page">
+    <app-sidebar></app-sidebar>
+    <main class="main">
+        <!-- TOPBAR -->
+        <app-topbar></app-topbar>
+        <!-- CONTENT -->
+        <div class="content">
+            <div class="page-header">
+                <div>
+                    <h1>New Task</h1>
+                    <p>
+                        Create a task and assign it to your project team.
+                    </p>
+                </div>
+            </div>
+            <!-- TASK CARD -->
+            <div class="task-card">
+                <div class="card-header">
+                    <h2>Task Details</h2>
+                    <p>
+                        Enter the information for your new task.
+                    </p>
+                </div>
+                <div class="form">
+                    <!-- TASK TITLE -->
+                    <div class="form-group full">
+                        <label>
+                            Task Title
+                            <span>*</span>
+                        </label>
+                        <input type="text" placeholder="Enter task title" [(ngModel)]="task.title" />
+                    </div>
+                    <!-- DESCRIPTION -->
+                    <div class="form-group full">
+                        <label>
+                            Description
+                        </label>
+                        <textarea rows="4" placeholder="Describe what needs to be done..."
+                            [(ngModel)]="task.description"></textarea>
+                    </div>
+                    <!-- PROJECT -->
+                    <div class="form-group">
+
+                        <label>
+                            Project
+                            <span>*</span>
+                        </label>
+
+                        <select [(ngModel)]="task.project_id" (ngModelChange)="onProjectChange()">
+
+                            <option value="">
+                                Select project
+                            </option>
+
+                            @for (project of projects; track project.id) {
+
+                            <option [value]="project.id">
+                                {{ project.name }}
+                            </option>
+
+                            }
+
+                        </select>
+
+                    </div>
+                    <!-- ASSIGNEE -->
+                    <div class="form-group">
+
+                        <label>
+                            Assign To
+                            <span>*</span>
+                        </label>
+
+                        <select [(ngModel)]="task.assignee_id">
+
+                            <option value="">
+                                Select team member
+                            </option>
+
+                            @for (user of users; track user.id) {
+
+                            <option [value]="user.id">
+                                {{ user.name }}
+                            </option>
+
+                            }
+
+                        </select>
+
+                    </div>
+                    <!-- STATUS -->
+                    <div class="form-group">
+                        <label>
+                            Status
+                        </label>
+                        <select [(ngModel)]="task.status">
+
+                            <option value="To Do">
+                                To Do
+                            </option>
+
+                            <option value="In Progress">
+                                In Progress
+                            </option>
+
+                            <option value="Review">
+                                Review
+                            </option>
+
+                            <option value="Completed">
+                                Completed
+                            </option>
+
+                        </select>
+                    </div>
+                    <!-- PRIORITY -->
+                    <div class="form-group">
+                        <label>
+                            Priority
+                        </label>
+                        <select [(ngModel)]="task.priority">
+
+                            <option value="Medium">
+                                Medium
+                            </option>
+
+                            <option value="Low">
+                                Low
+                            </option>
+
+                            <option value="High">
+                                High
+                            </option>
+
+                            <option value="Critical">
+                                Critical
+                            </option>
+
+                        </select>
+                    </div>
+                    <!-- DUE DATE -->
+                    <div class="form-group">
+                        <label>
+                            Due Date
+                        </label>
+                        <input type="date" [(ngModel)]="task.due_date" />
+                    </div>
+                    <!-- ESTIMATE -->
+                    <div class="form-group">
+                        <label>
+                            Story Points
+                        </label>
+                        <select [(ngModel)]="task.story_points">
+
+                            <option [ngValue]="null">
+                                Select story points
+                            </option>
+
+                            <option [ngValue]="1">
+                                1
+                            </option>
+
+                            <option [ngValue]="2">
+                                2
+                            </option>
+
+                            <option [ngValue]="3">
+                                3
+                            </option>
+
+                            <option [ngValue]="5">
+                                5
+                            </option>
+
+                            <option [ngValue]="8">
+                                8
+                            </option>
+
+                            <option [ngValue]="13">
+                                13
+                            </option>
+
+                        </select>
+                    </div>
+                    <!-- SPRINT -->
+                    <div class="form-group">
+
+                        <label>
+                            Sprint
+                        </label>
+
+                        <select [(ngModel)]="task.sprint" [disabled]="!task.project_id">
+
+                            <option value="Backlog">
+                                Backlog
+                            </option>
+
+                            @for (sprint of sprints; track sprint.id) {
+
+                            <option [value]="sprint.name">
+                                {{ sprint.name }}
+                            </option>
+
+                            }
+
+                        </select>
+
+                    </div>
+                    <!-- AI GENERATION -->
+                    <div class="ai-option full">
+                        <div class="ai-icon">
+                            ✦
+                        </div>
+                        <div class="ai-text">
+                            <strong>
+                                Enhance task with AI
+                            </strong>
+                            <p>
+                                Let SprintPilot AI improve the description,
+                                acceptance criteria and suggest subtasks.
+                            </p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" checked [(ngModel)]="task.enhance_with_ai" />
+                            <span></span>
+                        </label>
+                    </div>
+                    <!-- ACTIONS -->
+                    <div class="form-actions full">
+                        <button class="cancel-button" (click)="cancel()">
+                            Cancel
+                        </button>
+                        <button class="create-button" (click)="createTask()">
+                            Create Task
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>

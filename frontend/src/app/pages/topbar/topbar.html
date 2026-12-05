@@ -1,0 +1,110 @@
+
+<div class="topbar">
+  <div class="topbar-left">
+    <h2>{{ pageTitle }}</h2>
+  </div>
+
+  <div class="topbar-right">
+    <!-- SEARCH -->
+    <div class="search-box">
+      <span class="search-icon">⌕</span>
+
+      <input
+        #searchInput
+        type="text"
+        placeholder="Search pages..."
+        [(ngModel)]="searchQuery"
+        (input)="onSearch()"
+        (keydown.enter)="openFirstResult()"
+        autocomplete="off"
+      />
+
+      
+
+      @if (searchQuery.trim()) {
+        <div class="search-results">
+          @for (result of searchResults; track result.route) {
+            <button
+              type="button"
+              class="search-result"
+              (click)="openResult(result)"
+            >
+              <span class="result-icon">{{ result.icon }}</span>
+
+              <span class="result-details">
+                <strong>{{ result.title }}</strong>
+                <small>{{ result.description }}</small>
+              </span>
+            </button>
+          } @empty {
+            <div class="no-results">No matching pages found.</div>
+          }
+        </div>
+      }
+    </div>
+
+    <!-- NOTIFICATIONS -->
+    <button
+      type="button"
+      class="notification"
+      title="Notifications"
+      aria-label="Notifications"
+      (click)="toggleNotifications()"
+    >
+      ♧
+      @if (hasNotifications) {
+        <span class="notification-dot"></span>
+      }
+    </button>
+
+    <!-- NOTIFICATION DROPDOWN -->
+    @if (showNotifications) {
+      <div class="notification-panel">
+        <strong>Notifications</strong>
+        <p>{{ hasNotifications ? 'You have new notifications.' : 'You are all caught up.' }}</p>
+      </div>
+    }
+
+    <!-- PROFILE -->
+    <div class="profile-container">
+      <button
+        type="button"
+        class="profile"
+        (click)="toggleProfileMenu()"
+        aria-label="Open profile menu"
+      >
+        <div class="profile-avatar">
+          @if (user.profile_photo) {
+            <img [src]="user.profile_photo" alt="Profile photo" />
+          } @else {
+            {{ user.name?.charAt(0)?.toUpperCase() || '?' }}
+          }
+        </div>
+
+        <div class="profile-info">
+          <strong>{{ user.name || 'User' }}</strong>
+          <span>{{ user.email || '' }}</span>
+        </div>
+
+        <span class="profile-arrow">▼</span>
+      </button>
+
+      @if (showProfileMenu) {
+        <div class="profile-menu">
+          <div class="profile-menu-header">
+            <strong>{{ user.name || 'User' }}</strong>
+            <small>{{ user.email || '' }}</small>
+          </div>
+
+          <button type="button" (click)="openSettings()">
+            ⚙ Settings
+          </button>
+
+          <button type="button" class="logout-button" (click)="logout()">
+            ↪ Logout
+          </button>
+        </div>
+      }
+    </div>
+  </div>
+</div>

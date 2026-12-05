@@ -1,0 +1,368 @@
+<div class="settings-page">
+    <app-sidebar></app-sidebar>
+    <main class="settings-content">
+        <div class="settings-header">
+            <div>
+                <h1>Settings</h1>
+                <p>Manage your account, preferences, and workspace settings.</p>
+            </div>
+        </div>
+        <div class="settings-layout">
+            <aside class="settings-menu">
+                <button type="button" [class.active]="activeSection === 'profile'" (click)="selectSection('profile')">
+                    <span>👤</span>
+                    <span>Profile</span>
+                </button>
+                <button type="button" [class.active]="activeSection === 'account'" (click)="selectSection('account')">
+                    <span>⚙</span>
+                    <span>Account</span>
+                </button>
+                <button type="button" [class.active]="activeSection === 'notifications'"
+                    (click)="selectSection('notifications')">
+                    <span>🔔</span>
+                    <span>Notifications</span>
+                </button>
+                <button type="button" [class.active]="activeSection === 'ai'" (click)="selectSection('ai')">
+                    <span>✦</span>
+                    <span>AI Preferences</span>
+                </button>
+                <button type="button" [class.active]="activeSection === 'appearance'"
+                    (click)="selectSection('appearance')">
+                    <span>🎨</span>
+                    <span>Appearance</span>
+                </button>
+                <button type="button" [class.active]="activeSection === 'security'" (click)="selectSection('security')">
+                    <span>🔒</span>
+                    <span>Security</span>
+                </button>
+            </aside>
+            <section class="settings-panel">
+                <!-- PROFILE -->
+                @if (activeSection === 'profile') {
+                <div class="section-header">
+                    <h2>Profile</h2>
+                    <p>Manage your personal information and profile photo.</p>
+                </div>
+                <div class="profile-photo-section">
+                    <div class="profile-photo">
+                        @if (user.profile_photo) {
+                        <img [src]="user.profile_photo" alt="Profile photo" />
+                        } @else {
+                        <div class="profile-initials">
+                            {{ user.name?.charAt(0)?.toUpperCase() || '?' }}
+                        </div>
+                        }
+                    </div>
+                    <div class="photo-actions">
+                        <label class="change-photo-button" for="profilePhotoInput">
+                            {{ photoUploading ? 'Uploading...' : 'Change Photo' }}
+                        </label>
+                        <input id="profilePhotoInput" type="file" accept="image/jpeg,image/png,image/webp" hidden
+                            (change)="onPhotoSelected($event)" [disabled]="photoUploading" />
+                        @if (user.profile_photo) {
+                        <button type="button" class="remove-photo-button" (click)="removePhoto()"
+                            [disabled]="photoUploading">
+                            Remove Photo
+                        </button>
+                        }
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" [(ngModel)]="user.name" name="name" placeholder="Enter your full name" />
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" [(ngModel)]="user.email" name="email" readonly />
+                </div>
+                <div class="form-group">
+                    <label>Role</label>
+                    <input type="text" value="Project Manager" readonly />
+                </div>
+                <div class="settings-actions">
+                    <button type="button" class="save-button" (click)="saveChanges()">
+                        Save Changes
+                    </button>
+                </div>
+                }
+                <!-- ACCOUNT -->
+                @if (activeSection === 'account') {
+                <div class="section-header">
+                    <h2>Account</h2>
+                    <p>Manage your workspace and account information.</p>
+                </div>
+                <div class="form-group">
+                    <label>Workspace Name</label>
+                    <input type="text" value="SprintPilot AI" />
+                </div>
+                <div class="form-group">
+                    <label>Workspace URL</label>
+                    <div class="input-with-prefix">
+                        <span>sprintpilot-ai/</span>
+                        <input type="text" value="workspace" />
+                    </div>
+                </div>
+                <!-- <div class="settings-row">
+                    <div>
+                        <h3>Workspace Members</h3>
+                        <p>Manage users who have access to this workspace.</p>
+                    </div>
+                    <button
+  type="button"
+  class="secondary-button"
+  (click)="manageMembers()"
+>
+  Manage Members
+</button>
+                </div> -->
+                <div class="danger-zone">
+                    <h3>Delete Account</h3>
+                    <p>
+                        Permanently delete your account and all associated data.
+                    </p>
+                    <button type="button" class="danger-button">
+                        Delete Account
+                    </button>
+                </div>
+                }
+                <!-- NOTIFICATIONS -->
+                @if (activeSection === 'notifications') {
+                <div class="section-header">
+                    <h2>Notifications</h2>
+                    <p>Choose which notifications you want to receive.</p>
+                </div>
+                <div class="settings-row">
+                    <div>
+                        <h3>Email Notifications</h3>
+                        <p>Receive important project updates through email.</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" checked />
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="settings-row">
+                    <div>
+                        <h3>Task Notifications</h3>
+                        <p>Get notified when tasks are assigned or updated.</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" checked />
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="settings-row">
+                    <div>
+                        <h3>Sprint Notifications</h3>
+                        <p>Receive notifications about sprint changes.</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" checked />
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="settings-row">
+                    <div>
+                        <h3>AI Notifications</h3>
+                        <p>Receive updates when AI actions are completed.</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" checked />
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="settings-actions">
+                    <button type="button" class="save-button" (click)="saveChanges()">
+                        Save Changes
+                    </button>
+                </div>
+                }
+                <!-- AI PREFERENCES -->
+                @if (activeSection === 'ai') {
+                <div class="section-header">
+                    <h2>AI Preferences</h2>
+                    <p>Configure how SprintPilot AI works for you.</p>
+                </div>
+                <div class="form-group">
+                    <label>Response Style</label>
+                    <select>
+                        <option>Balanced</option>
+                        <option>Concise</option>
+                        <option>Detailed</option>
+                        <option>Professional</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>AI Model</label>
+                    <select>
+                        <option>GPT-5.6 Luna</option>
+                        <option>GPT-5.6 Sol</option>
+                    </select>
+                </div>
+                <div class="settings-row">
+                    <div>
+                        <h3>AI Project Planning</h3>
+                        <p>Allow AI to generate project plans automatically.</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" checked />
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="settings-row">
+                    <div>
+                        <h3>AI Task Generation</h3>
+                        <p>Allow AI to generate tasks from requirements.</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" checked />
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="settings-row">
+                    <div>
+                        <h3>AI Meeting Summaries</h3>
+                        <p>Automatically generate summaries from meeting transcripts.</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" checked />
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="settings-row">
+                    <div>
+                        <h3>AI Document Assistant</h3>
+                        <p>Allow AI to answer questions using project documents.</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" checked />
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="settings-actions">
+                    <button type="button" class="save-button" (click)="saveChanges()">
+                        Save Changes
+                    </button>
+                </div>
+                }
+                <!-- APPEARANCE -->
+                @if (activeSection === 'appearance') {
+
+                <div class="section-header">
+                    <h2>Appearance</h2>
+                    <p>Customize how SprintPilot AI looks.</p>
+                </div>
+
+                <div class="appearance-options">
+
+                    <label class="appearance-option">
+
+                        <input type="radio" name="theme" value="light" [checked]="selectedTheme === 'light'"
+                            (change)="changeTheme('light')" />
+
+                        <div class="appearance-card">
+
+                            <div class="appearance-preview light-preview">
+                                <div class="preview-sidebar"></div>
+                                <div class="preview-content"></div>
+                            </div>
+
+                            <div>
+                                <h3>Light</h3>
+                                <p>Use the light theme.</p>
+                            </div>
+
+                        </div>
+
+                    </label>
+
+
+                    <label class="appearance-option">
+
+                        <input type="radio" name="theme" value="dark" [checked]="selectedTheme === 'dark'"
+                            (change)="changeTheme('dark')" />
+
+                        <div class="appearance-card">
+
+                            <div class="appearance-preview dark-preview">
+                                <div class="preview-sidebar"></div>
+                                <div class="preview-content"></div>
+                            </div>
+
+                            <div>
+                                <h3>Dark</h3>
+                                <p>Use the dark theme.</p>
+                            </div>
+
+                        </div>
+
+                    </label>
+
+
+                    <label class="appearance-option">
+
+                        <input type="radio" name="theme" value="system" [checked]="selectedTheme === 'system'"
+                            (change)="changeTheme('system')" />
+
+                        <div class="appearance-card">
+
+                            <div class="appearance-preview system-preview">
+                                <div class="preview-sidebar"></div>
+                                <div class="preview-content"></div>
+                            </div>
+
+                            <div>
+                                <h3>System</h3>
+                                <p>Follow your system preference.</p>
+                            </div>
+
+                        </div>
+
+                    </label>
+
+                </div>
+
+                }
+                <!-- SECURITY -->
+                @if (activeSection === 'security') {
+                <div class="section-header">
+                    <h2>Security</h2>
+                    <p>Manage your password and account security.</p>
+                </div>
+                <div class="settings-row">
+                    <div>
+                        <h3>Password</h3>
+                        <p>Change your account password.</p>
+                    </div>
+                    <button type="button" class="secondary-button">
+                        Change Password
+                    </button>
+                </div>
+                <div class="settings-row">
+                    <div>
+                        <h3>Two-Factor Authentication</h3>
+                        <p>
+                            Add an extra layer of security to your account.
+                        </p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" />
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="settings-row">
+                    <div>
+                        <h3>Active Sessions</h3>
+                        <p>
+                            Manage devices currently signed in to your account.
+                        </p>
+                    </div>
+                    <button type="button" class="secondary-button">
+                        Manage Sessions
+                    </button>
+                </div>
+                }
+            </section>
+        </div>
+    </main>
+</div>

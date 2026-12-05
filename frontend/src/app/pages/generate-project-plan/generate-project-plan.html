@@ -1,0 +1,301 @@
+<div class="generate-plan-page">
+    <app-sidebar></app-sidebar>
+    <main class="main">
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div class="breadcrumb">
+                <span>Dashboard</span>
+                <span>/</span>
+                <strong>Generate Project Plan</strong>
+            </div>
+            <div class="topbar-right">
+                <div class="search-box">
+                    <span>⌕</span>
+                    <input type="text" placeholder="Search..." />
+                </div>
+                <button class="notification">
+                    ♧
+                </button>
+                <div class="profile">
+                    <div class="profile-avatar">
+                        S
+                    </div>
+                    <div class="profile-info">
+                        <strong>Sonam</strong>
+                        <span>Admin</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- CONTENT -->
+        <div class="content">
+            <!-- PAGE HEADER -->
+            <div class="page-header">
+                <div>
+                    <button class="back-button" (click)="cancel()">
+                        ← Back to Dashboard
+                    </button>
+                    <h1>
+                        Generate Project Plan
+                    </h1>
+                    <p>
+                        Let SprintPilot AI create a complete project plan
+                        based on your project details.
+                    </p>
+                </div>
+            </div>
+            <!-- AI INTRO -->
+            <section class="ai-intro">
+                <div class="ai-intro-icon">
+                    ✦
+                </div>
+                <div class="ai-intro-content">
+                    <h2>
+                        AI-Powered Project Planning
+                    </h2>
+                    <p>
+                        SprintPilot AI will analyze your project and
+                        generate a structured plan including requirements,
+                        epics, tasks, priorities, story points, sprints,
+                        dependencies and a suggested timeline.
+                    </p>
+                </div>
+            </section>
+            <!-- PROJECT SELECTION CARD -->
+            <section class="plan-card">
+                <div class="card-header">
+                    <div>
+                        <h2>
+                            Select Project
+                        </h2>
+                        <p>
+                            Choose the project for which you want to
+                            generate an AI-powered plan.
+                        </p>
+                    </div>
+                </div>
+                <div class="form">
+                    <!-- PROJECT -->
+                    <div class="form-group full">
+                        <label>
+                            Project <span>*</span>
+                        </label>
+                        @if (loading) {
+                        <div class="loading-select">
+                            Loading projects...
+                        </div>
+                        } @else {
+                        <select [(ngModel)]="selectedProjectId" (ngModelChange)="onProjectChange()">
+                            <option value="">
+                                Select a project
+                            </option>
+                            @for (
+                            project of projects;
+                            track project.id
+                            ) {
+                            <option [value]="project.id">
+                                {{ project.name }}
+                            </option>
+                            }
+                        </select>
+                        }
+                        @if (!loading && projects.length === 0) {
+                        <small class="field-hint">
+                            No projects are available.
+                            Create a project first.
+                        </small>
+                        }
+                    </div>
+                    <!-- PROJECT PREVIEW -->
+                    @if (selectedProject) {
+                    <div class="project-preview full">
+                        <div class="preview-header">
+                            <div class="preview-icon">
+                                📁
+                            </div>
+                            <div>
+                                <span>
+                                    SELECTED PROJECT
+                                </span>
+                                <h3>
+                                    {{ selectedProject.name }}
+                                </h3>
+                            </div>
+                        </div>
+                        <div class="project-details">
+                            <div class="detail">
+                                <span>
+                                    Project Type
+                                </span>
+                                <strong>
+                                    {{ selectedProject.project_type || 'Not specified' }}
+                                </strong>
+                            </div>
+                            <div class="detail">
+                                <span>
+                                    Methodology
+                                </span>
+                                <strong>
+                                    {{ selectedProject.methodology || 'Not specified' }}
+                                </strong>
+                            </div>
+                            <div class="detail">
+                                <span>
+                                    Priority
+                                </span>
+                                <strong>
+                                    {{ selectedProject.priority || 'Medium' }}
+                                </strong>
+                            </div>
+                            <div class="detail">
+                                <span>
+                                    Status
+                                </span>
+                                <strong>
+                                    {{ selectedProject.status || 'Planning' }}
+                                </strong>
+                            </div>
+                        </div>
+                        @if (selectedProject.description) {
+                        <div class="project-description">
+                            <span>
+                                Description
+                            </span>
+                            <p>
+                                {{ selectedProject.description }}
+                            </p>
+                        </div>
+                        }
+                    </div>
+                    }
+                    <!-- WHAT AI WILL GENERATE -->
+                    <div class="generate-section full">
+                        <div class="generate-title">
+                            <div class="generate-icon">
+                                ✦
+                            </div>
+                            <div>
+                                <h3>
+                                    What will AI generate?
+                                </h3>
+                                <p>
+                                    Your project plan will include:
+                                </p>
+                            </div>
+                        </div>
+                        <div class="feature-grid">
+                            <div class="feature">
+                                <span>✓</span>
+                                <div>
+                                    <strong>
+                                        Project Overview
+                                    </strong>
+                                    <small>
+                                        Objectives and scope
+                                    </small>
+                                </div>
+                            </div>
+                            <div class="feature">
+                                <span>✓</span>
+                                <div>
+                                    <strong>
+                                        Requirements
+                                    </strong>
+                                    <small>
+                                        Functional and non-functional
+                                    </small>
+                                </div>
+                            </div>
+                            <div class="feature">
+                                <span>✓</span>
+                                <div>
+                                    <strong>
+                                        Epics & Modules
+                                    </strong>
+                                    <small>
+                                        Major project components
+                                    </small>
+                                </div>
+                            </div>
+                            <div class="feature">
+                                <span>✓</span>
+                                <div>
+                                    <strong>
+                                        Tasks
+                                    </strong>
+                                    <small>
+                                        Priorities and estimates
+                                    </small>
+                                </div>
+                            </div>
+                            <div class="feature">
+                                <span>✓</span>
+                                <div>
+                                    <strong>
+                                        Sprint Plan
+                                    </strong>
+                                    <small>
+                                        Tasks organized into sprints
+                                    </small>
+                                </div>
+                            </div>
+                            <div class="feature">
+                                <span>✓</span>
+                                <div>
+                                    <strong>
+                                        Dependencies
+                                    </strong>
+                                    <small>
+                                        Task relationships
+                                    </small>
+                                </div>
+                            </div>
+                            <div class="feature">
+                                <span>✓</span>
+                                <div>
+                                    <strong>
+                                        Timeline
+                                    </strong>
+                                    <small>
+                                        Suggested project schedule
+                                    </small>
+                                </div>
+                            </div>
+                            <div class="feature">
+                                <span>✓</span>
+                                <div>
+                                    <strong>
+                                        Story Points
+                                    </strong>
+                                    <small>
+                                        Effort estimation
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- ACTIONS -->
+                    <div class="form-actions full">
+                        <button type="button" class="cancel-button" (click)="cancel()">
+                            Cancel
+                        </button>
+                        <button type="button" class="generate-button" [disabled]="
+                !selectedProjectId ||
+                generating
+              " (click)="generateProjectPlan()">
+                            @if (generating) {
+                            <span>
+                                Generating...
+                            </span>
+                            } @else {
+                            <span>
+                                ✦ Generate Project Plan
+                            </span>
+                            }
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+</div>

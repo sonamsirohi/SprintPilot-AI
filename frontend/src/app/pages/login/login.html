@@ -1,0 +1,114 @@
+<div class="login-page">
+    <!-- LEFT SIDE -->
+    <div class="login-left">
+        <div class="brand">
+            <span class="brand-icon">✦</span>
+            <span>SprintPilot <strong>AI</strong></span>
+        </div>
+        <div class="left-content">
+            <div class="ai-badge">✦ AI-Powered Project Management </div>
+            <h1> Manage projects.
+                <br />
+                <span>Build smarter.</span>
+            </h1>
+            <p>
+                Plan projects, convert requirements into tasks,
+                summarize meetings and get intelligent insights
+                with your AI-powered project assistant.
+            </p>
+            <!-- FEATURES -->
+            <div class="login-features">
+                <div class="feature">
+                    <div class="feature-icon">✦</div>
+                    <div>
+                        <h3>AI-powered planning</h3>
+                        <p>Generate project plans in seconds.</p>
+                    </div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">✓</div>
+                    <div>
+                        <h3>Smart task generation</h3>
+                        <p>Convert requirements into actionable tasks.</p>
+                    </div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">💬</div>
+                    <div>
+                        <h3>Ask your project anything</h3>
+                        <p>Get answers from your project documents.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="copyright-left"> © 2026 SprintPilot AI </div>
+    </div>
+    <!-- RIGHT SIDE -->
+    <div class="login-right">
+        <div class="login-card">
+            <div class="mobile-brand">
+                <span>✦</span>
+                SprintPilot <strong>AI</strong>
+            </div>
+            <div class="login-heading">
+                <h2>Welcome back</h2>
+                <p>
+                    Sign in to continue to your workspace.
+                </p>
+            </div>
+            <!-- GOOGLE LOGIN -->
+            <button class="google-btn">
+                <span class="google-icon">G</span>
+                Continue with Google
+            </button>
+            <!-- DIVIDER -->
+            <div class="divider">
+                <span>or continue with email</span>
+            </div>
+            <!-- EMAIL -->
+            <div class="form-group">
+                <label for="email"> Email address </label>
+                <input id="email" type="email" placeholder="you@example.com"  [(ngModel)]="email"/>
+            </div>
+            <!-- PASSWORD -->
+            <div class="form-group">
+                <div class="password-label">
+                    <label for="password">
+                        Password </label>
+                    <a href="#">Forgot password?</a>
+                </div>
+                <div class="password-input">
+                    <input id="password" type="password" placeholder="Enter your password" [(ngModel)]="password"/>
+                    <button type="button" class="show-password">◉</button>
+                </div>
+            </div>
+            <!-- REMEMBER -->
+            <div class="remember">
+                <label>
+                    <input type="checkbox" />
+                    <span>Remember me</span>
+                </label>
+            </div>
+            <div class="error-message" *ngIf="errorMessage">
+                {{ errorMessage }}
+            </div>
+            <!-- LOGIN -->
+            <button class="login-btn" (click)="login()" [disabled]="isLoading">
+                 {{ 'Sign In' }}
+                <span>→</span>
+            </button>
+            <!-- REGISTER -->
+            <div class="signup">
+                Don't have an account?
+                <a routerLink="/register">Create an account</a>
+            </div>
+            <!-- TERMS -->
+            <p class="terms">
+                By continuing, you agree to our
+                <a href="#">Terms of Service</a>
+                and
+                <a href="#">Privacy Policy</a>.
+            </p>
+        </div>
+    </div>
+</div>

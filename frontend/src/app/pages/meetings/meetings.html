@@ -1,0 +1,278 @@
+<div class="meetings-page">
+    <app-sidebar></app-sidebar>
+    <main class="main">
+        <!-- TOPBAR -->
+        <app-topbar></app-topbar>
+        <!-- CONTENT -->
+        <div class="content">
+            <!-- PAGE HEADER -->
+            <div class="page-header">
+                <div>
+                    <h1>Meetings</h1>
+                    <p>
+                        Manage meetings and turn conversations into actionable insights.
+                    </p>
+                </div>
+                <button class="primary-button" type="button" routerLink="/new-meeting">
+                    + New Meeting
+                </button>
+            </div>
+            <!-- AI SUMMARY CARD -->
+            <section class="ai-card">
+                <div class="ai-icon">
+                    ✦
+                </div>
+                <div class="ai-content">
+                    <strong>
+                        AI Meeting Assistant
+                    </strong>
+                    <span>
+                        Upload a transcript or meeting notes and let AI generate
+                        summaries, decisions and action items.
+                    </span>
+                </div>
+                <button type="button" class="ai-button">
+                    ✦ Summarize Meeting
+                </button>
+            </section>
+            <!-- STATS -->
+            <div class="stats">
+                <div class="stat">
+                    <span class="stat-icon">
+                        ◷
+                    </span>
+                    <div>
+                        <small>UPCOMING</small>
+                        <strong>
+                            {{ meetings.filter(m => m.status === 'Upcoming').length }}
+                        </strong>
+                    </div>
+                </div>
+                <div class="stat">
+                    <span class="stat-icon">
+                        ✓
+                    </span>
+                    <div>
+                        <small>COMPLETED</small>
+                        <strong>
+                            {{ meetings.filter(m => m.status === 'Completed').length }}
+                        </strong>
+                    </div>
+                </div>
+                <div class="stat">
+                    <span class="stat-icon">
+                        ☷
+                    </span>
+                    <div>
+                        <small>AI SUMMARIES</small>
+                        <strong>
+                            {{ meetings.filter(m => m.summary).length }}
+                        </strong>
+                    </div>
+                </div>
+                <div class="stat">
+                    <span class="stat-icon">
+                        ⚡
+                    </span>
+                    <div>
+                        <small>ACTION ITEMS</small>
+                        <strong>
+                            {{ meetings.length }}
+                        </strong>
+                    </div>
+                </div>
+            </div>
+            <!-- TOOLBAR -->
+            <div class="toolbar">
+                <div class="tabs">
+                    <button type="button" class="tab" [class.active]="!showAllMeetings" (click)="showLatestMeetings()">
+                        Latest Meetings
+                    </button>
+                    <button type="button" class="tab" [class.active]="showAllMeetings" (click)="viewAllMeetings()">
+                        All Meetings
+                    </button>
+                </div>
+                <div class="filters">
+                    <button type="button" class="filter">
+                        This Month ▾
+                    </button>
+                    <button type="button" class="filter">
+                        Sort ▾
+                    </button>
+                </div>
+            </div>
+            <!-- MEETINGS CARD -->
+            <section class="meeting-card">
+                <div class="card-header">
+                    <div>
+                        <strong>
+                            {{ showAllMeetings ? 'All Meetings' : 'Latest Meetings' }}
+                        </strong>
+                        <span>
+                            {{ meetings.length }} meetings
+                        </span>
+                    </div>
+                    @if (!showAllMeetings) {
+                    <button type="button" class="view-all-button" (click)="viewAllMeetings()">
+                        View All →
+                    </button>
+                    }
+                </div>
+                <!-- LOADING -->
+                @if (loading) {
+                <div class="empty-state">
+                    <p>Loading meetings...</p>
+                </div>
+                }
+                <!-- NO MEETINGS -->
+                @else if (meetings.length === 0) {
+                <div class="empty-state">
+                    <div class="empty-icon">
+                        ◷
+                    </div>
+                    <h3>No meetings yet</h3>
+                    <p>
+                        Create your first meeting to get started.
+                    </p>
+                    <button type="button" class="primary-button" routerLink="/new-meeting">
+                        + Create Meeting
+                    </button>
+                </div>
+                }
+                <!-- MEETING LIST -->
+                @else {
+                <div class="meeting-list">
+                    @for (
+                    meeting of meetings;
+                    track meeting.id
+                    ) {
+                    <div class="meeting-row">
+                        <!-- DATE -->
+                        <div class="meeting-date">
+                            <strong>
+                                {{ meeting.meeting_date | date:'MMM' }}
+                            </strong>
+                            <span>
+                                {{ meeting.meeting_date | date:'dd' }}
+                            </span>
+                        </div>
+                        <!-- MEETING INFORMATION -->
+                        <div class="meeting-info">
+                            <strong>
+                                {{ meeting.title }}
+                            </strong>
+                            <div class="meeting-meta">
+                                <span>
+                                    ◷
+                                    {{ meeting.meeting_time | slice:0:5 }}
+                                </span>
+                                <span>
+                                    ⏱
+                                    {{ meeting.duration }}
+                                </span>
+                                <span>
+                                    ♟
+                                    {{ meeting.participants?.length || 0 }}
+                                    participants
+                                </span>
+                                <span>
+                                    {{ meeting.meeting_type }}
+                                </span>
+                            </div>
+                        </div>
+                        <!-- STATUS -->
+                        <span class="status" [class.upcoming]="meeting.status === 'Upcoming'"
+                            [class.completed]="meeting.status === 'Completed'"
+                            [class.in-progress]="meeting.status === 'In Progress'">
+                            {{ meeting.status }}
+                        </span>
+                        <!-- JOIN -->
+                        @if (
+                        meeting.status === 'Upcoming' ||
+                        meeting.status === 'In Progress'
+                        ) {
+                        <button type="button" class="join-button" [disabled]="meeting.status === 'Completed'"
+                            (click)="joinMeeting(meeting)">
+                            @if (meeting.status === 'Completed') {
+                            Completed
+                            } @else if (meeting.status === 'In Progress') {
+                            Join Meeting
+                            } @else {
+                            Join
+                            }
+                        </button>
+                        }
+                        <!-- AI SUMMARY -->
+                        <button type="button" class="summary-button" (click)="generateSummary(meeting)">
+                            ✦ AI Summary
+                        </button>
+                        <!-- MORE -->
+                        <button type="button" class="more" title="Delete meeting" [disabled]="
+                            meeting.status === 'In Progress' ||
+                            meeting.status === 'Completed'
+                          " (click)="deleteMeeting(meeting)">
+                            🗑
+                        </button>
+                    </div>
+                    }
+                </div>
+                }
+            </section>
+            <!-- RECENT AI INSIGHTS -->
+            <section class="insights">
+                <div class="section-title">
+                    <strong>
+                        Recent AI Insights
+                    </strong>
+                    @if (!showAllMeetings) {
+                    <button type="button" (click)="viewAllMeetings()">
+                        View All →
+                    </button>
+                    }
+                </div>
+                @if (meetings.length === 0) {
+                <div class="empty-insight">
+                    <p>
+                        AI insights will appear here after meetings are summarized.
+                    </p>
+                </div>
+                }
+                @else {
+                <div class="insight-grid">
+                    @for (
+                    meeting of meetings.slice(0, 2);
+                    track meeting.id
+                    ) {
+                    @if (meeting.summary) {
+                    <div class="insight-card">
+                        <div class="insight-top">
+                            <span class="insight-icon">
+                                ✦
+                            </span>
+                            <span>
+                                AI SUMMARY
+                            </span>
+                        </div>
+                        <h3>
+                            {{ meeting.title }}
+                        </h3>
+                        <p>
+                            {{ meeting.summary }}
+                        </p>
+                        <div class="insight-footer">
+                            <span>
+                                {{ meeting.meeting_type }}
+                            </span>
+                            <span>
+                                AI Generated
+                            </span>
+                        </div>
+                    </div>
+                    }
+                    }
+                </div>
+                }
+            </section>
+        </div>
+    </main>
+</div>

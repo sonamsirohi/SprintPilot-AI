@@ -1,0 +1,568 @@
+<!-- NAVBAR -->
+<header class="navbar">
+    <div class="logo">
+        <span class="logo-icon">✦</span>
+        <span>SprintPilot <strong>AI</strong></span>
+    </div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#technology">Technology</a>
+    </nav>
+    <div class="nav-actions">
+        <button class="btn btn-outline" routerLink="/login">Login</button>
+        <button class="btn btn-primary"  routerLink="/register">Get Started</button>
+    </div>
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <div class="badge">
+            ✨ AI-Powered Project Management
+        </div>
+        <h1>
+            Manage Projects
+            <br />
+            Smarter with <span>AI</span>
+        </h1>
+        <p>
+            Turn requirements into actionable tasks, summarize meetings,
+            generate project reports, and chat with your project knowledge —
+            all in one place.
+        </p>
+        <div class="hero-buttons">
+            <button class="btn btn-primary large" routerLink="/register">
+                Get Started Free →
+            </button>
+            <button class="btn btn-outline large">
+                ▶ See How It Works
+            </button>
+        </div>
+        <div class="users">
+            <div class="avatars">
+                <span>👩</span>
+                <span>👨</span>
+                <span>👩</span>
+                <span>👨</span>
+            </div>
+            <p>Join 500+ teams already boosting productivity</p>
+        </div>
+    </div>
+    <!-- DASHBOARD PREVIEW -->
+    <div class="dashboard-preview">
+        <div class="dashboard-sidebar">
+            <div class="mini-logo">✦ SprintPilot AI</div>
+            <div class="sidebar-item active">▣ Dashboard</div>
+            <div class="sidebar-item"> Projects</div>
+            <div class="sidebar-item">✓ Tasks</div>
+            <div class="sidebar-item">◫ Sprints</div>
+            <div class="sidebar-item">◉ Meetings</div>
+            <div class="sidebar-item">□ Documents </div>
+            <div class="sidebar-item">◇ Reports</div>
+            <div class="sidebar-item"> ✦ AI Assistant </div>
+            <div class="sidebar-item">◎ Team</div>
+            <div class="sidebar-item">⚙ Settings</div>
+        </div>
+        <div class="dashboard-content">
+            <h2>Dashboard</h2>
+            <!-- STAT CARDS -->
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <span>Projects</span>
+                    <strong>8</strong>
+                </div>
+                <div class="stat-card">
+                    <span>Tasks</span>
+                    <strong>124</strong>
+                </div>
+                <div class="stat-card">
+                    <span>Completed</span>
+                    <strong>78%</strong>
+                </div>
+                <div class="stat-card danger">
+                    <span>Blocked</span>
+                    <strong>6</strong>
+                </div>
+            </div>
+            <!-- CHARTS -->
+            <div class="dashboard-charts">
+                <div class="chart-card">
+                    <h3>Project Progress</h3>
+                    <div class="progress-label">
+                        <span>Overall Progress</span>
+                        <strong>78%</strong>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-value"></div>
+                    </div>
+                    <div class="fake-chart">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <h3>Task Summary</h3>
+                    <div class="donut">
+                        <div class="donut-inner">
+                            <strong>152</strong>
+                            <small>Total Tasks</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- RECENT TASKS -->
+            <div class="recent-tasks">
+                <div class="section-title">
+                    <h3>Recent Tasks</h3>
+                    <a href="#">View All</a>
+                </div>
+                <div class="task-row">
+                    <span class="task-dot completed"></span>
+                    <span>Login API Integration</span>
+                    <span class="status completed-text">Completed</span>
+                </div>
+                <div class="task-row">
+                    <span class="task-dot completed"></span>
+                    <span>Dashboard UI Design</span>
+                    <span class="status completed-text">Completed</span>
+                </div>
+                <div class="task-row">
+                    <span class="task-dot progress-dot"></span>
+                    <span>Payment Gateway Integration</span>
+                    <span class="status progress-text">In Progress</span>
+                </div>
+                <div class="task-row">
+                    <span class="task-dot blocked-dot"></span>
+                    <span>Database Migration</span>
+                    <span class="status blocked-text">Blocked</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- AI FEATURES -->
+<section class="section features-section" id="features">
+    <div class="section-heading">
+        <h2>Your AI-powered project assistant</h2>
+        <p>
+            Automate repetitive project management work and let AI
+            help your team focus on what matters.
+        </p>
+    </div>
+    <div class="feature-grid">
+        <div class="feature-card">
+            <div class="feature-icon purple">✦</div>
+            <h3>AI Project Planner</h3>
+            <p>
+                Generate complete project plans from a simple
+                project description.
+            </p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon blue">▣</div>
+            <h3>Requirement → Tasks</h3>
+            <p>
+                Convert requirements into epics, user stories
+                and actionable tasks.
+            </p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon green">♧</div>
+            <h3>Meeting Summarizer</h3>
+            <p>
+                Turn meeting transcripts into summaries,
+                decisions and action items.
+            </p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon orange">◫</div>
+            <h3>AI Status Reports</h3>
+            <p>
+                Generate project and sprint reports automatically
+                from your project data.
+            </p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon violet">✧</div>
+            <h3>Chat with Project</h3>
+            <p>
+                Ask questions about requirements, documents,
+                meetings and tasks.
+            </p>
+        </div>
+    </div>
+</section>
+<!-- HOW IT WORKS -->
+<section class="section how-section" id="how-it-works">
+    <div class="section-heading">
+        <h2>How It Works</h2>
+        <p>
+            From requirements to project insights in a few simple steps.
+        </p>
+    </div>
+    <div class="steps">
+        <div class="step">
+            <div class="step-number">01</div>
+            <div class="step-icon">📄</div>
+            <h3>Add your requirements</h3>
+            <p>
+                Upload documents or describe your requirements
+                in simple language.
+            </p>
+        </div>
+        <div class="step">
+            <div class="step-number">02</div>
+            <div class="step-icon">🧠</div>
+            <h3>Let AI analyze your project</h3>
+            <p>
+                AI analyzes your requirements and identifies
+                important project objectives.
+            </p>
+        </div>
+        <div class="step">
+            <div class="step-number">03</div>
+            <div class="step-icon">✓</div>
+            <h3>Generate tasks & plans</h3>
+            <p>
+                Generate epics, tasks, estimates and sprint
+                plans automatically.
+            </p>
+        </div>
+        <div class="step">
+            <div class="step-number">04</div>
+            <div class="step-icon">📈</div>
+            <h3>Track progress</h3>
+            <p>
+                Monitor tasks, sprints and team productivity
+                in real time.
+            </p>
+        </div>
+        <div class="step">
+            <div class="step-number">05</div>
+            <div class="step-icon">💬</div>
+            <h3>Ask AI about your project</h3>
+            <p>
+                Get answers, insights and recommendations
+                instantly.
+            </p>
+        </div>
+    </div>
+</section>
+<!-- PROJECT MANAGEMENT FEATURES -->
+<section class="section management-section">
+    <div class="management-content">
+        <div>
+            <h2>Everything you need to manage projects</h2>
+            <p class="management-description">
+                Manage your entire project lifecycle from one
+                intelligent workspace.
+            </p>
+            <div class="management-grid">
+                <div>
+                    <span>▣</span>
+                    <h3>Project Dashboard</h3>
+                    <p>Overview of all projects and progress.</p>
+                </div>
+                <div>
+                    <span>▤</span>
+                    <h3>Kanban Board</h3>
+                    <p>Visualize tasks and workflows.</p>
+                </div>
+                <div>
+                    <span>◫</span>
+                    <h3>Sprint Planning</h3>
+                    <p>Plan and manage sprints effectively.</p>
+                </div>
+                <div>
+                    <span>♙</span>
+                    <h3>Team Management</h3>
+                    <p>Manage team members and roles.</p>
+                </div>
+                <div>
+                    <span>✓</span>
+                    <h3>Task Assignment</h3>
+                    <p>Assign tasks to the right people.</p>
+                </div>
+                <div>
+                    <span>↗</span>
+                    <h3>Progress Tracking</h3>
+                    <p>Track project progress in real time.</p>
+                </div>
+                <div>
+                    <span>□</span>
+                    <h3>Document Management</h3>
+                    <p>Store and manage project documents.</p>
+                </div>
+                <div>
+                    <span>▥</span>
+                    <h3>Reports & Analytics</h3>
+                    <p>Get detailed project insights.</p>
+                </div>
+            </div>
+        </div>
+        <!-- RAG CHAT -->
+        <div class="ai-chat-card">
+            <h2>Ask questions. Get answers from your project.</h2>
+            <div class="chat-question">
+                What are the current blockers in Sprint 3?
+            </div>
+            <div class="chat-answer">
+                <div class="ai-avatar">✦</div>
+                <div>
+                    <strong>AI Assistant</strong>
+                    <p>
+                        There are 2 major blockers:
+                    </p>
+                    <ol>
+                        <li>Payment API integration</li>
+                        <li>Database migration</li>
+                    </ol>
+                    <p>
+                        Payment API is currently 2 days behind schedule.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- DASHBOARD SHOWCASE -->
+<section class="dashboard-showcase">
+    <div class="showcase-preview">
+        <div class="mini-project-card">
+            <h4>Projects</h4>
+            <div>
+                E-Commerce Platform
+                <strong>78%</strong>
+            </div>
+            <div>
+                Mobile Application
+                <strong>45%</strong>
+            </div>
+            <div>
+                AI Chatbot
+                <strong>62%</strong>
+            </div>
+            <div>
+                Website Redesign
+                <strong>90%</strong>
+            </div>
+        </div>
+        <div class="mini-sprint-card">
+            <h4>Sprint 3</h4>
+            <p>14 - 21 Aug 2026</p>
+            <div class="sprint-stats">
+                <div>
+                    <strong>34</strong>
+                    <small>Tasks</small>
+                </div>
+                <div>
+                    <strong>18</strong>
+                    <small>Completed</small>
+                </div>
+                <div>
+                    <strong>53%</strong>
+                    <small>Progress</small>
+                </div>
+            </div>
+        </div>
+        <div class="activity-card">
+            <h4>Team Activity</h4>
+            <p>👩 Sarah completed Login API</p>
+            <p>👨 Rahul updated task</p>
+            <p>👩 Neha created a bug</p>
+        </div>
+    </div>
+    <div class="showcase-text">
+        <h2>Powerful dashboard. Complete visibility.</h2>
+        <p>
+            Get real-time insights into your projects, track progress,
+            monitor team activity and make data-driven decisions
+            with AI-powered analytics.
+        </p>
+        <button class="btn btn-primary">
+            Explore Dashboard →
+        </button>
+    </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="section benefits-section">
+    <div class="section-heading">
+        <h2>Spend less time managing projects. More time building them.</h2>
+    </div>
+    <div class="benefits-grid">
+        <div class="benefit-card">
+            <span>⚡</span>
+            <h3>Reduce Manual Work</h3>
+            <p>
+                Automate planning, documentation and reporting.
+            </p>
+        </div>
+        <div class="benefit-card">
+            <span>✦</span>
+            <h3>Improve Accuracy</h3>
+            <p>
+                AI reduces repetitive work and keeps information consistent.
+            </p>
+        </div>
+        <div class="benefit-card">
+            <span>◷</span>
+            <h3>Save Time</h3>
+            <p>
+                Complete project tasks faster with AI assistance.
+            </p>
+        </div>
+        <div class="benefit-card">
+            <span>△</span>
+            <h3>Identify Risks Early</h3>
+            <p>
+                AI identifies potential risks and project blockers.
+            </p>
+        </div>
+        <div class="benefit-card">
+            <span>♣</span>
+            <h3>Keep Teams Aligned</h3>
+            <p>
+                Everyone stays updated on the same page.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- TECHNOLOGY -->
+<section class="technology-section" id="technology">
+  <div class="section-heading">
+    <span class="section-badge">TECH STACK</span>
+    <h2>Built with modern technologies</h2>
+    <p>
+      A powerful technology stack combining modern web development,
+      cloud infrastructure and artificial intelligence.
+    </p>
+  </div>
+  <div class="tech-grid">
+    <div class="tech-card">
+      <img
+        src="https://cdn.simpleicons.org/angular/DD0031"
+        alt="Angular"
+      />
+      <span>Angular</span>
+    </div>
+    <div class="tech-card">
+      <img
+        src="https://cdn.simpleicons.org/flask/000000"
+        alt="Flask"
+      />
+      <span>Flask</span>
+    </div>
+    <div class="tech-card">
+      <img
+        src="https://cdn.simpleicons.org/python/3776AB"
+        alt="Python"
+      />
+      <span>Python</span>
+    </div>
+    <div class="tech-card">
+      <img
+        src="https://cdn.simpleicons.org/postgresql/4169E1"
+        alt="PostgreSQL"
+      />
+      <span>PostgreSQL</span>
+    </div>
+    <div class="tech-card">
+      <div class="genai-icon">✦</div>
+      <span>GenAI</span>
+    </div>
+    <div class="tech-card">
+      <img
+        src="https://cdn.simpleicons.org/docker/2496ED"
+        alt="Docker"
+      />
+      <span>Docker</span>
+    </div>
+    <div class="tech-card">
+      <img
+         src="https://upload.wikimedia.org/wikipedia/commons/9/93/Amazon_Web_Services_Logo.svg"
+         alt="AWS"
+      />
+      <span>AWS</span>
+    </div>
+    <div class="tech-card">
+      <div class="rag-icon">R</div>
+      <span>RAG</span>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+    <div>
+        <h2>Ready to manage your next project with AI?</h2>
+        <p>
+            Start building smarter projects and boost your team's
+            productivity today.
+        </p>
+    </div>
+    <button class="btn cta-button" routerLink="/register">
+        Get Started Free →
+    </button>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-brand">
+        <div class="logo">
+            <span class="logo-icon">✦</span>
+            SprintPilot <strong>AI</strong>
+        </div>
+        <p>
+            AI-powered project management
+            for modern teams.
+        </p>
+        <div class="socials">
+            ● ● ● ●
+        </div>
+    </div>
+    <div class="footer-column">
+        <h3>Product</h3>
+        <a href="#">Features</a>
+        <a href="#">Pricing</a>
+        <a href="#">Changelog</a>
+        <a href="#">Roadmap</a>
+    </div>
+    <div class="footer-column">
+        <h3>Resources</h3>
+        <a href="#">Documentation</a>
+        <a href="#">API Docs</a>
+        <a href="#">Blog</a>
+        <a href="#">Help Center</a>
+    </div>
+    <div class="footer-column">
+        <h3>Company</h3>
+        <a href="#">About Us</a>
+        <a href="#">Careers</a>
+        <a href="#">Contact Us</a>
+        <a href="#">Privacy Policy</a>
+    </div>
+    <div class="footer-column newsletter">
+        <h3>Subscribe to our newsletter</h3>
+        <p>
+            Get updates on new features and AI insights.
+        </p>
+        <div class="newsletter-form">
+            <input type="email" placeholder="Enter your email" />
+            <button>Subscribe</button>
+        </div>
+    </div>
+    <div class="copyright">
+        © 2026 SprintPilot AI. All rights reserved.
+    </div>
+</footer>

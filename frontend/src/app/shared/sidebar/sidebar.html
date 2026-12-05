@@ -1,0 +1,129 @@
+<aside class="sidebar">
+    <!-- ================= LOGO ================= -->
+    <div class="brand">
+        <div class="brand-mark">
+            ✦
+        </div>
+        <div class="brand-name">
+            SprintPilot <strong>AI</strong>
+        </div>
+    </div>
+    <!-- ================= NAVIGATION ================= -->
+    <nav class="sidebar-nav">
+        <!-- WORKSPACE -->
+        <div class="nav-group">
+            <div class="nav-label">
+                WORKSPACE
+            </div>
+            <a class="nav-item" routerLink="/dashboard" routerLinkActive="active">
+                <span class="nav-icon">⌂</span>
+                <span>Dashboard</span>
+            </a>
+            <a class="nav-item" routerLink="/projects" routerLinkActive="active">
+                <span class="nav-icon">▣</span>
+                <span>Projects</span>
+            </a>
+            <a class="nav-item" routerLink="/tasks" routerLinkActive="active">
+                <span class="nav-icon">✓</span>
+                <span>Tasks</span>
+            </a>
+            <a class="nav-item" routerLink="/sprint-planning" routerLinkActive="active">
+                <span class="nav-icon">⚡</span>
+                <span>Sprint Planning</span>
+            </a>
+        </div>
+        <!-- ================= AI TOOLS ================= -->
+        <div class="nav-group">
+            <div class="nav-label">
+                AI TOOLS
+            </div>
+            <!-- AI ASSISTANT -->
+            <a class="nav-item" routerLink="/ai-assistant" routerLinkActive="active">
+                <span class="nav-icon">✦</span>
+                <span>AI Assistant</span>
+                <span class="ai-badge">
+                    AI
+                </span>
+            </a>
+            <!-- REQUIREMENTS -->
+            <a class="nav-item" routerLink="/requirements" routerLinkActive="active">
+                <span class="nav-icon">☷</span>
+                <span>Requirements</span>
+            </a>
+            <!-- MEETINGS -->
+            <a class="nav-item" routerLink="/meetings" routerLinkActive="active">
+                <span class="nav-icon">♬</span>
+                <span>Meetings</span>
+            </a>
+            <!-- DOCUMENTS -->
+            <a class="nav-item" routerLink="/documents" routerLinkActive="active">
+                <span class="nav-icon">▤</span>
+                <span>Documents</span>
+            </a>
+            <!-- REPORTS -->
+            <a class="nav-item" routerLink="/reports" routerLinkActive="active">
+                <span class="nav-icon">▥</span>
+                <span>Reports</span>
+            </a>
+        </div>
+    </nav>
+    <!-- ================= BOTTOM ================= -->
+    <div class="sidebar-bottom">
+        <!-- SETTINGS -->
+        <a class="nav-item" routerLink="/settings" routerLinkActive="active">
+            <span class="nav-icon">⚙</span>
+            <span>Settings</span>
+        </a>
+        <!-- HELP -->
+        <a class="nav-item" routerLink="/help-support" routerLinkActive="active">
+            <span class="nav-icon">?</span>
+            <span>Help & Support</span>
+        </a>
+        <!-- USER -->
+        <div class="user-container">
+            <div class="user-profile">
+                <!-- PROFILE PHOTO -->
+                <div class="user-avatar">
+                    @if (user.profile_photo) {
+                    <img [src]="user.profile_photo" alt="Profile photo" />
+                    } @else {
+                    {{ user.name?.charAt(0)?.toUpperCase() || '?' }}
+                    }
+                </div>
+                <!-- USER DETAILS -->
+                <div class="user-details">
+                    <strong>
+                        {{ user.name || 'User' }}
+                    </strong>
+                    <span>
+                        {{ user.email || '' }}
+                    </span>
+                </div>
+                <!-- THREE DOTS -->
+                <button type="button" class="more-icon" (click)="toggleUserMenu()" title="Account options">
+                    ⋯
+                </button>
+            </div>
+            <!-- USER MENU -->
+            @if (showUserMenu) {
+            <div class="user-menu">
+                <button type="button" class="user-menu-item" (click)="logout()">
+                    <span>↪</span>
+                    <span>Logout</span>
+                </button>
+                <button type="button" class="user-menu-item delete-item" (click)="deleteAccount()"
+                    [disabled]="deletingAccount">
+                    <span>🗑</span>
+                    <span>
+                        {{
+                        deletingAccount
+                        ? 'Deleting...'
+                        : 'Delete Account'
+                        }}
+                    </span>
+                </button>
+            </div>
+            }
+        </div>
+    </div>
+</aside>

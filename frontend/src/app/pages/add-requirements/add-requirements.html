@@ -1,0 +1,253 @@
+<div class="add-requirement-page">
+  <app-sidebar></app-sidebar>
+
+  <main class="main">
+
+   <app-topbar></app-topbar>
+
+    <div class="content">
+
+      <div class="page-header">
+        <div>
+          <h1>Add Requirement</h1>
+          <p>
+            Define a new requirement for your project.
+          </p>
+        </div>
+      </div>
+
+      <div class="requirement-card">
+
+        <div class="card-header">
+          <h2>Requirement Details</h2>
+          <p>
+            Provide the details and acceptance criteria for this requirement.
+          </p>
+        </div>
+
+        <div class="form">
+
+          <!-- TITLE -->
+          <div class="form-group full">
+            <label>
+              Requirement Title
+              <span>*</span>
+            </label>
+
+            <input
+              type="text"
+              [(ngModel)]="title"
+              placeholder="e.g. Users should be able to log in securely"
+            />
+          </div>
+
+          <!-- DESCRIPTION -->
+          <div class="form-group full">
+            <label>
+              Description
+              <span>*</span>
+            </label>
+
+            <textarea
+              rows="5"
+              [(ngModel)]="description"
+              placeholder="Describe what the system should do..."
+            ></textarea>
+          </div>
+
+          <!-- PROJECT -->
+          <div class="form-group">
+            <label>
+              Project
+              <span>*</span>
+            </label>
+
+            <select [(ngModel)]="selectedProjectId">
+
+              <option [ngValue]="null">
+                Select project
+              </option>
+
+              @for (project of projects; track project.id) {
+                <option [ngValue]="project.id">
+                  {{ project.name }}
+                </option>
+              }
+
+            </select>
+          </div>
+
+          <!-- REQUIREMENT TYPE -->
+          <div class="form-group">
+            <label>
+              Requirement Type
+              <span>*</span>
+            </label>
+
+            <select>
+              <option value="">
+                Select type
+              </option>
+              <option value="Functional">
+                Functional
+              </option>
+              <option value="Non-Functional">
+                Non-Functional
+              </option>
+              <option value="Business">
+                Business
+              </option>
+              <option value="Technical">
+                Technical
+              </option>
+            </select>
+          </div>
+
+          <!-- PRIORITY -->
+          <div class="form-group">
+            <label>
+              Priority
+            </label>
+
+            <select [(ngModel)]="priority">
+              <option value="Medium">
+                Medium
+              </option>
+              <option value="Low">
+                Low
+              </option>
+              <option value="High">
+                High
+              </option>
+            </select>
+          </div>
+
+          <!-- STATUS -->
+          <div class="form-group">
+            <label>
+              Status
+            </label>
+
+            <select [(ngModel)]="status">
+              <option value="Draft">
+                Draft
+              </option>
+              <option value="In Progress">
+                In Progress
+              </option>
+              <option value="Completed">
+                Completed
+              </option>
+            </select>
+          </div>
+
+          <!-- ASSIGNEE -->
+          <div class="form-group">
+            <label>
+              Assign To
+            </label>
+
+            <select>
+              <option value="">
+                Select team member
+              </option>
+              <option>
+                Sonam
+              </option>
+              <option>
+                Rahul
+              </option>
+              <option>
+                Priya
+              </option>
+            </select>
+          </div>
+
+          <!-- STORY POINTS -->
+          <div class="form-group">
+            <label>
+              Story Points
+            </label>
+
+            <select>
+              <option>1</option>
+              <option>2</option>
+              <option>3</option>
+              <option>5</option>
+              <option>8</option>
+              <option>13</option>
+            </select>
+          </div>
+
+          <!-- ACCEPTANCE CRITERIA -->
+          <div class="form-group full">
+            <label>
+              Acceptance Criteria
+            </label>
+
+            <textarea
+              rows="6"
+              placeholder="Enter the conditions that must be satisfied for this requirement to be considered complete..."
+            ></textarea>
+          </div>
+
+          <!-- AI -->
+          <div class="ai-option full">
+
+            <div class="ai-icon">
+              ✦
+            </div>
+
+            <div class="ai-text">
+              <strong>
+                Enhance with AI
+              </strong>
+
+              <p>
+                Let SprintPilot AI improve the requirement,
+                generate acceptance criteria and suggest priority.
+              </p>
+            </div>
+
+            <label class="switch">
+              <input
+                type="checkbox"
+                checked
+              />
+              <span></span>
+            </label>
+
+          </div>
+
+          <!-- ACTIONS -->
+          <div class="form-actions full">
+
+            <button
+              type="button"
+              class="cancel-button"
+              [disabled]="creating"
+              (click)="cancel()"
+            >
+              Cancel
+            </button>
+
+            <button
+              type="button"
+              class="create-button"
+              [disabled]="creating"
+              (click)="createRequirement()"
+            >
+              @if (creating) {
+                Creating...
+              } @else {
+                Create Requirement
+              }
+            </button>
+
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+</div>

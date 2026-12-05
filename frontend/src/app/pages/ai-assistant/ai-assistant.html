@@ -1,0 +1,200 @@
+<div class="ai-page">
+  <app-sidebar></app-sidebar>
+  <main class="main">
+    <!-- TOPBAR -->
+    <app-topbar></app-topbar>
+    <!-- MAIN CONTENT -->
+    <div class="content">
+      <!-- PAGE HEADER -->
+      <section class="page-header">
+        <div class="ai-title">
+          <div class="ai-title-icon">✦</div>
+          <div>
+            <h1>AI Assistant</h1>
+            <p>Your intelligent project management copilot.</p>
+          </div>
+        </div>
+        <button class="new-chat-button" type="button" (click)="newChat()"> + New Chat </button>
+      </section>
+      <!-- PROJECT CONTEXT -->
+      <div class="project-context">
+        <div class="context-icon">◈</div>
+        <div class="context-info">
+          <span> PROJECT CONTEXT</span>
+          @if (!showProjectSelector) {
+          <strong> {{ currentProject?.name || 'Select Project' }} </strong>
+          } @else {
+          <select class="project-select" [(ngModel)]="projectId" (change)="onProjectChange()">
+            <option [ngValue]="null" disabled>Select Project</option>
+            @for (
+            project of projects;
+            track project.id
+            ) {
+            <option [ngValue]="project.id"> {{ project.name }} </option>
+            }
+          </select>
+          }
+        </div>
+        <div class="context-status"> ● Connected </div>
+        <button class="change-project" type="button" (click)="showProjectSelector = !showProjectSelector">
+          {{ showProjectSelector ? 'Done' : 'Change' }}
+        </button>
+      </div>
+      <!-- CHAT SECTION -->
+      <section class="chat-container">
+        <!-- WELCOME SCREEN -->
+        @if (messages.length === 0) {
+        <div class="welcome">
+          <div class="welcome-icon"> ✦ </div>
+          <h2> How can I help with your project? </h2>
+          <p>
+            I can help you plan sprints, convert requirements
+            into tasks, analyze project documents, summarize
+            meetings and generate reports.
+          </p>
+        </div>
+        <!-- SUGGESTIONS -->
+        <div class="suggestions">
+          @for (
+          suggestion of suggestions;
+          track suggestion
+          ) {
+          <button class="suggestion-card" type="button" (click)="useSuggestion(suggestion)">
+            <span class="suggestion-icon"> ✦ </span>
+            <span class="suggestion-text"> {{ suggestion }}</span>
+            <span class="suggestion-arrow"> → </span>
+          </button>
+          }
+        </div>
+        }
+        <!-- CHAT MESSAGES -->
+        @if (messages.length > 0) {
+        <div class="chat-messages">
+          @for (
+          chat of messages;
+          track $index
+          ) {
+          <div class="message" [class.user-message]="chat.role === 'user'"
+            [class.ai-message]="chat.role === 'assistant'">
+            <div class="message-label">
+              @if (chat.role === 'user') {
+              You
+              } @else {
+              AI Assistant
+              }
+            </div>
+            <div class="message-content">
+              @if (chat.fileName) {
+              <div class="message-file">
+                📎
+                <span>{{ chat.fileName }}</span>
+              </div>
+              }
+              <div class="message-text">
+                {{ chat.content }}
+              </div>
+            </div>
+          </div>
+          }
+          <!-- THINKING -->
+          @if (loading) {
+          <div class="message ai-message">
+            <div class="message-label">
+              AI Assistant
+            </div>
+            <div class="message-content thinking">
+              Thinking...
+            </div>
+          </div>
+          }
+        </div>
+        }
+        <!-- CHAT INPUT -->
+        <div class="chat-input-wrapper">
+          <textarea [(ngModel)]="message" placeholder="Ask anything about your project..." rows="3"></textarea>
+          <div class="input-bottom">
+            <div class="input-actions">
+              <input #fileInput type="file" accept=".pdf,.doc,.docx,.txt" hidden (change)="onFileSelected($event)" />
+              <button type="button" (click)="fileInput.click()" title="Attach document">
+                📎
+              </button>
+              @if (selectedFile) {
+              <span class="selected-file">
+                {{ selectedFile.name }}
+              </span>
+              <button type="button" class="remove-file" (click)="removeSelectedFile()" title="Remove file">
+                ×
+              </button>
+              } @else {
+              <span>
+                Attach documents
+              </span>
+              }
+            </div>
+            <button class="send-button" type="button" (click)="sendMessage()" [disabled]="loading" title="Send message">
+              ↑
+            </button>
+          </div>
+        </div>
+        <!-- DISCLAIMER -->
+        <div class="ai-disclaimer">
+          ✦ AI can make mistakes. Verify important information.
+        </div>
+      </section>
+      <!-- QUICK ACTIONS -->
+      <section class="quick-actions">
+        <h3> Quick Actions </h3>
+        <div class="quick-grid">
+          <!-- GENERATE SPRINT -->
+          <!-- <button
+      class="quick-card"
+      type="button"
+      routerLink="/start-new-sprint"
+    >
+      <div class="quick-icon">
+        ⚡
+      </div>
+      <div class="quick-card-content">
+        <strong>
+          Generate Sprint Plan
+        </strong>
+        <span>
+          Plan tasks based on team capacity
+        </span>
+      </div>
+      <span class="quick-arrow">
+        →
+      </span>
+    </button> -->
+          <!-- REQUIREMENTS -->
+          <button class="quick-card" type="button" routerLink="/requirements">
+            <div class="quick-icon"> ☷ </div>
+            <div class="quick-card-content">
+              <strong> Convert Requirements </strong>
+              <span> Turn requirements into actionable tasks </span>
+            </div>
+            <span class="quick-arrow"> → </span>
+          </button>
+          <!-- MEETING -->
+          <button class="quick-card" type="button" routerLink="/meetings">
+            <div class="quick-icon"> ♬ </div>
+            <div class="quick-card-content">
+              <strong>Summarize Meeting</strong>
+              <span> Extract decisions and action items </span>
+            </div>
+            <span class="quick-arrow">  → </span>
+          </button>
+          <!-- DOCUMENTS -->
+          <button class="quick-card" type="button" (click)="openDocumentChat()">
+            <div class="quick-icon"> ▤</div>
+            <div class="quick-card-content">
+              <strong> Ask Project Docs </strong>
+              <span> Get answers from your project knowledge base </span>
+            </div>
+            <span class="quick-arrow"> → </span>
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>

@@ -1,0 +1,229 @@
+<div class="new-meeting-page">
+  <app-sidebar></app-sidebar>
+  <main class="main">
+    <!-- TOPBAR -->
+    <app-topbar></app-topbar>
+    <!-- CONTENT -->
+    <div class="content">
+      <!-- PAGE HEADER -->
+      <div class="page-header">
+        <div>
+          <h1>
+            New Meeting
+          </h1>
+          <p>
+            Schedule a new meeting with your project team.
+          </p>
+        </div>
+      </div>
+      <!-- FORM CARD -->
+      <div class="meeting-card">
+        <div class="card-header">
+          <h2>
+            Meeting Details
+          </h2>
+          <p>
+            Add the basic information for your upcoming meeting.
+          </p>
+        </div>
+        <div class="form">
+          <!-- MEETING TITLE -->
+          <div class="form-group full">
+            <label>
+              Meeting Title
+              <span>*</span>
+            </label>
+            <input type="text" placeholder="e.g. Sprint Planning Meeting" [(ngModel)]="meeting.title" />
+          </div>
+          <!-- PROJECT -->
+          <div class="form-group">
+            <label>
+              Project
+              <span>*</span>
+            </label>
+            <select [(ngModel)]="meeting.project_id">
+              <option [ngValue]="null">
+                Select project
+              </option>
+              @for (
+              project of projects;
+              track project.id
+              ) {
+              <option [ngValue]="project.id">
+                {{ project.name }}
+              </option>
+              }
+            </select>
+          </div>
+          <!-- MEETING TYPE -->
+          <div class="form-group">
+            <label>
+              Meeting Type
+              <span>*</span>
+            </label>
+            <select [(ngModel)]="meeting.meeting_type">
+              <option value="">
+                Select meeting type
+              </option>
+              <option value="Sprint Planning">
+                Sprint Planning
+              </option>
+              <option value="Daily Standup">
+                Daily Standup
+              </option>
+              <option value="Sprint Review">
+                Sprint Review
+              </option>
+              <option value="Retrospective">
+                Retrospective
+              </option>
+              <option value="Project Discussion">
+                Project Discussion
+              </option>
+              <option value="Client Meeting">
+                Client Meeting
+              </option>
+            </select>
+          </div>
+          <!-- DATE -->
+          <div class="form-group">
+            <label>
+              Date
+              <span>*</span>
+            </label>
+            <input type="date" [(ngModel)]="meeting.meeting_date" />
+          </div>
+          <!-- TIME -->
+          <div class="form-group">
+            <label>
+              Time
+              <span>*</span>
+            </label>
+            <input type="time" [(ngModel)]="meeting.meeting_time" />
+          </div>
+          <!-- DURATION -->
+          <div class="form-group">
+            <label>
+              Duration
+            </label>
+            <select [(ngModel)]="meeting.duration">
+              <option value="30 minutes">
+                30 minutes
+              </option>
+              <option value="45 minutes">
+                45 minutes
+              </option>
+              <option value="1 hour">
+                1 hour
+              </option>
+              <option value="1.5 hours">
+                1.5 hours
+              </option>
+              <option value="2 hours">
+                2 hours
+              </option>
+            </select>
+          </div>
+          <!-- MEETING LINK -->
+          <div class="form-group">
+            <label>
+              Meeting Link
+            </label>
+            <input type="url" placeholder="https://meet.google.com/..." [(ngModel)]="meeting.meeting_link" />
+            <small>
+              Add a Google Meet, Microsoft Teams or other meeting link.
+            </small>
+          </div>
+          <!-- PARTICIPANTS -->
+          <div class="form-group full">
+            <label>
+              Participants
+            </label>
+            <div class="participant-box">
+              <!-- SELECTED PARTICIPANTS -->
+              @for (
+              userId of meeting.participant_ids;
+              track userId
+              ) {
+              <div class="participant">
+                <div class="participant-avatar">
+                  {{
+                  getParticipant(userId)?.name?.charAt(0)
+                  }}
+                </div>
+                <span>
+                  {{ getParticipant(userId)?.name }}
+                </span>
+                <button type="button" (click)="removeParticipant(userId)">
+                  ×
+                </button>
+              </div>
+              }
+              <!-- ADD PARTICIPANT -->
+              <select [(ngModel)]="selectedUserId" (change)="addParticipant()">
+                <option [ngValue]="null">
+                  Add participants...
+                </option>
+                @for (
+                user of users;
+                track user.id
+                ) {
+                @if (
+                !meeting.participant_ids.includes(user.id)
+                ) {
+                <option [ngValue]="user.id">
+                  {{ user.name }}
+                </option>
+                }
+                }
+              </select>
+            </div>
+            <small>
+              Select team members who should attend this meeting.
+            </small>
+          </div>
+          <!-- AGENDA -->
+          <div class="form-group full">
+            <label>
+              Meeting Agenda
+            </label>
+            <textarea rows="5" placeholder="Add topics you want to discuss during the meeting..."
+              [(ngModel)]="meeting.agenda"></textarea>
+          </div>
+          <!-- AI OPTION -->
+          <div class="ai-option full">
+            <div class="ai-icon">
+              ✦
+            </div>
+            <div class="ai-text">
+              <strong>
+                Enable AI Meeting Assistant
+              </strong>
+              <p>
+                Automatically summarize the meeting, identify action
+                items and generate follow-up tasks.
+              </p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" [(ngModel)]="meeting.ai_enabled" />
+              <span></span>
+            </label>
+          </div>
+          <!-- ACTIONS -->
+          <div class="form-actions full">
+            <button type="button" class="cancel-button" (click)="cancel()">
+              Cancel
+            </button>
+            <button type="button" class="create-button" [disabled]="loading" (click)="createMeeting()">
+              @if (loading) {
+              Creating...
+              } @else {
+              Create Meeting
+              }
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>

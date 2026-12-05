@@ -1,0 +1,383 @@
+<div class="documents-page">
+  <app-sidebar></app-sidebar>
+  <main class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div>
+          <h1>Documents</h1>
+          <p>Manage your project knowledge base</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <select class="project-selector" [(ngModel)]="projectId" (change)="onProjectChange()">
+          <option [ngValue]="null">
+            Select Project
+          </option>
+          @for (
+          project of projects;
+          track project.id
+          ) {
+          <option [ngValue]="project.id">
+            {{ project.name }}
+          </option>
+          }
+        </select>
+        <button type="button" class="upload-button" (click)="uploadDocument()" [disabled]="uploading">
+          <span>
+            {{ uploading ? 'Uploading...' : '+ Upload Document' }}
+          </span>
+        </button>
+        <input id="documentFileInput" type="file" hidden accept=".pdf,.docx,.txt" (change)="onFileSelected($event)" />
+      </div>
+    </header>
+    <section class="page-content">
+      <div class="knowledge-card">
+        <div class="knowledge-icon">
+          ✦
+        </div>
+        <div class="knowledge-content">
+          <h2>AI Knowledge Base</h2>
+          <p>
+            Upload project documents and use AI to search,
+            understand and ask questions about your project knowledge.
+          </p>
+        </div>
+        <button type="button" class="knowledge-button" (click)="openAiAssistant()">
+          Open AI Assistant
+        </button>
+      </div>
+      <section class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">
+            ▤
+          </div>
+          <div>
+            <span class="stat-label">
+              Total Documents
+            </span>
+            <strong>
+              {{ totalDocuments }}
+            </strong>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">
+            ✓
+          </div>
+          <div>
+            <span class="stat-label">
+              Ready
+            </span>
+            <strong>
+              {{ readyDocuments }}
+            </strong>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">
+            ◌
+          </div>
+          <div>
+            <span class="stat-label">
+              Processing
+            </span>
+            <strong>
+              {{ processingDocuments }}
+            </strong>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">
+            ✦
+          </div>
+          <div>
+            <span class="stat-label">
+              AI Queries
+            </span>
+            <strong>
+              {{ aiQueries }}
+            </strong>
+          </div>
+        </div>
+      </section>
+      <section class="documents-card">
+        <div class="card-header">
+          <div>
+            <h2>Project Documents</h2>
+            <p>
+              Documents uploaded to the selected project
+            </p>
+          </div>
+          <button type="button" class="header-upload-button" (click)="uploadDocument()" [disabled]="uploading">
+            + Upload
+          </button>
+        </div>
+        <div class="filters">
+          <div class="search-box">
+            <span class="search-icon">
+              ⌕
+            </span>
+            <input type="text" placeholder="Search documents..." [(ngModel)]="searchText"
+              (ngModelChange)="onSearchChange()" />
+          </div>
+          <select [(ngModel)]="selectedType" (ngModelChange)="onFilterChange()">
+            <option value="All Types">
+              All Types
+            </option>
+            <option value="PDF">
+              PDF
+            </option>
+            <option value="DOCX">
+              DOCX
+            </option>
+            <option value="TXT">
+              TXT
+            </option>
+          </select>
+          <select [(ngModel)]="selectedStatus" (ngModelChange)="onFilterChange()">
+            <option value="All Status">
+              All Status
+            </option>
+            <option value="Ready">
+              Ready
+            </option>
+            <option value="Processing">
+              Processing
+            </option>
+          </select>
+          <select [(ngModel)]="sortBy" (ngModelChange)="onFilterChange()">
+            <option value="Newest">
+              Newest
+            </option>
+            <option value="Oldest">
+              Oldest
+            </option>
+            <option value="Name">
+              Name
+            </option>
+          </select>
+        </div>
+        <div class="documents-table">
+          <div class="table-header">
+            <div>Document</div>
+            <div>Type</div>
+            <div>Size</div>
+            <div>Uploaded</div>
+            <div>Status</div>
+            <div>Action</div>
+          </div>
+          @if (loading) {
+          <div class="loading-state">
+            <div class="loading-spinner"></div>
+            <span>
+              Loading documents...
+            </span>
+          </div>
+          }
+          @if (!loading && paginatedDocuments.length > 0) {
+          @for (
+          document of paginatedDocuments;
+          track document.id
+          ) {
+          <div class="document-row" (click)="viewDocument(document)">
+            <div class="document-info">
+              <div class="file-icon">
+                {{ document.file_type }}
+              </div>
+              <div class="document-name-wrapper">
+                <strong class="document-name">
+                  {{ document.filename }}
+                </strong>
+                <span class="document-chunks">
+                  {{ document.chunks_created || 0 }} chunks
+                </span>
+              </div>
+            </div>
+            <div class="document-type">
+              {{ document.file_type }}
+            </div>
+            <div class="document-size">
+              {{ document.size }}
+            </div>
+            <div class="document-uploaded">
+              {{ document.uploaded }}
+            </div>
+            <div>
+              <span class="status-badge" [class.ready]="document.status === 'Ready'"
+                [class.processing]="document.status === 'Processing'">
+                {{ document.status }}
+              </span>
+            </div>
+            <div class="document-actions">
+              <button type="button" class="view-button" (click)="viewDocument(document); $event.stopPropagation()">
+                View
+              </button>
+              <!-- <button
+                    type="button"
+                    class="ask-ai-button"
+                    (click)="askAI(document); $event.stopPropagation()"
+                  >
+                    Ask AI
+                  </button> -->
+            </div>
+          </div>
+          }
+          }
+          @if (
+          !loading &&
+          paginatedDocuments.length === 0
+          ) {
+          <div class="empty-documents">
+            <div class="empty-icon">
+              ▤
+            </div>
+            <strong>
+              No documents found
+            </strong>
+            <span>
+              Upload a PDF, DOCX or TXT document
+              to add it to your project knowledge base.
+            </span>
+            <button type="button" class="empty-upload-button" (click)="uploadDocument()">
+              Upload Document
+            </button>
+          </div>
+          }
+        </div>
+        @if (
+        !loading &&
+        filteredDocuments.length > 0
+        ) {
+        <div class="card-footer">
+          <span>
+            Showing
+            <strong>{{ startItem }}</strong>
+            -
+            <strong>{{ endItem }}</strong>
+            of
+            <strong>{{ filteredDocuments.length }}</strong>
+            documents
+          </span>
+          <div class="pagination-controls">
+            <button type="button" class="pagination-button" (click)="previousPage()" [disabled]="currentPage === 1">
+              ‹
+            </button>
+            @for (
+            page of pageNumbers;
+            track $index
+            ) {
+            @if (page === '...') {
+            <span class="page-dots">
+              ...
+            </span>
+            } @else {
+            <button type="button" class="pagination-button" [class.page-active]="currentPage === page"
+              (click)="goToPage(+page)">
+              {{ page }}
+            </button>
+            }
+            }
+            <button type="button" class="pagination-button" (click)="nextPage()"
+              [disabled]="currentPage === totalPages">
+              ›
+            </button>
+          </div>
+        </div>
+        }
+      </section>
+      <section class="rag-section">
+        <div class="section-heading">
+          <h2>AI Document Capabilities</h2>
+          <p>
+            Use your documents as project knowledge for AI-powered workflows.
+          </p>
+        </div>
+        <div class="rag-grid">
+          <div class="rag-card" (click)="askQuestions()">
+            <div class="rag-icon">
+              ?
+            </div>
+            <h3>
+              Ask Questions
+            </h3>
+            <p>
+              Ask natural language questions
+              about your uploaded documents.
+            </p>
+            <span>
+              Ask AI →
+            </span>
+          </div>
+          <div class="rag-card" (click)="summarizeDocuments()">
+            <div class="rag-icon">
+              ≡
+            </div>
+            <h3>
+              Summarize Documents
+            </h3>
+            <p>
+              Generate concise summaries
+              from your project documents.
+            </p>
+            <span>
+              Summarize →
+            </span>
+          </div>
+          <div class="rag-card" (click)="semanticSearch()">
+            <div class="rag-icon">
+              ⌕
+            </div>
+            <h3>
+              Semantic Search
+            </h3>
+            <p>
+              Find relevant information
+              using AI-powered semantic search.
+            </p>
+            <span>
+              Search →
+            </span>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+</div>
+@if (showDocumentViewer) {
+<div class="document-viewer-overlay" (click)="closeDocumentViewer()">
+  <div class="document-viewer" (click)="$event.stopPropagation()">
+    <div class="document-viewer-header">
+      <div class="viewer-title-section">
+        <h2>
+          {{ selectedDocument?.filename }}
+        </h2>
+        <span>
+          {{ selectedDocument?.file_type }}
+        </span>
+      </div>
+      <button type="button" class="close-viewer" (click)="closeDocumentViewer()">
+        ×
+      </button>
+    </div>
+    <div class="document-viewer-content">
+      @if (
+      documentContent === 'Loading document...'
+      ) {
+      <div class="viewer-loading">
+        Loading document...
+      </div>
+      } @else {
+      <pre>{{ documentContent }}</pre>
+      }
+    </div>
+    <div class="document-viewer-footer">
+      <button type="button" class="viewer-close-button" (click)="closeDocumentViewer()">
+        Close
+      </button>
+      <button type="button" class="viewer-ask-button" (click)="askAI(selectedDocument)">
+        Ask AI About This Document
+      </button>
+    </div>
+  </div>
+</div>
+}

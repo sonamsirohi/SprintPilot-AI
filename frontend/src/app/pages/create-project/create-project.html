@@ -1,0 +1,148 @@
+<div class="create-project-page">
+    <app-sidebar></app-sidebar>
+    <main class="main">
+        <!-- HEADER -->
+        <app-topbar></app-topbar>
+        <!-- CONTENT -->
+        <div class="content">
+            <div class="page-header">
+                <div>
+                    <h1>Create Project</h1>
+                    <p>
+                        Set up a new project and start managing your work.
+                    </p>
+                </div>
+            </div>
+            <!-- FORM CARD -->
+            <div class="project-card">
+                <div class="card-header">
+                    <h2>Project Details</h2>
+                    <p>
+                        Enter the basic information for your new project.
+                    </p>
+                </div>
+                <div class="form">
+                    <!-- PROJECT NAME -->
+                    <div class="form-group full">
+                        <label>
+                            Project Name
+                            <span>*</span>
+                        </label>
+                        <input type="text" placeholder="Enter project name"  [(ngModel)]="project.name"/>
+                    </div>
+                    <!-- DESCRIPTION -->
+                    <div class="form-group full">
+                        <label>
+                            Description
+                        </label>
+                        <textarea rows="4" placeholder="Describe your project..." [(ngModel)]="project.description"></textarea>
+                    </div>
+                    <!-- PROJECT TYPE -->
+                    <div class="form-group">
+                        <label>
+                            Project Type
+                            <span>*</span>
+                        </label>
+                        <select [(ngModel)]="project.project_type">
+                            <option value="">Select project type</option>
+                            <option value="Software Development">
+                                Software Development
+                            </option>
+                            <option value="AI / ML">
+                                AI / ML
+                            </option>
+                            <option value="Web Application">
+                                Web Application
+                            </option>
+                            <option value="Mobile Application">
+                                Mobile Application
+                            </option>
+                            <option value="Other">
+                                Other
+                            </option>
+                        </select>
+                    </div>
+                    <!-- METHODOLOGY -->
+                    <div class="form-group">
+                        <label>
+                            Methodology
+                            <span>*</span>
+                        </label>
+                        <select [(ngModel)]="project.methodology">
+                            <option value="">Select methodology</option>
+                            <option value="Agile">Agile</option>
+                            <option value="Scrum">Scrum</option>
+                            <option value="Kanban">Kanban</option>
+                            <option value="Waterfall">Waterfall</option>
+                        </select>
+                    </div>
+                    <!-- START DATE -->
+                    <div class="form-group">
+                        <label>
+                            Start Date
+                        </label>
+                        <input type="date"  [(ngModel)]="project.start_date"/>
+                    </div>
+                    <!-- END DATE -->
+                    <div class="form-group">
+                        <label>
+                            Target End Date
+                        </label>
+                        <input type="date" [(ngModel)]="project.target_end_date"/>
+                    </div>
+                    <!-- PRIORITY -->
+                    <div class="form-group">
+                        <label>
+                            Priority
+                        </label>
+                    <select [(ngModel)]="project.priority">
+                        <option value="Medium">Medium</option>
+                        <option value="Low">Low</option>
+                        <option value="High">High</option>
+                        <option value="Critical">Critical</option>
+                    </select>
+                    </div>
+                    <!-- STATUS -->
+                    <div class="form-group">
+                        <label>
+                            Status
+                        </label>
+                        <select [(ngModel)]="project.status">
+                            <option value="Planning">Planning</option>
+                            <option value="Active">Active</option>
+                            <option value="On Hold">On Hold</option>
+                        </select>
+                    </div>
+                    <!-- AI OPTION -->
+                    <div class="ai-option full">
+                        <div class="ai-icon">
+                            ✦
+                        </div>
+                        <div class="ai-text">
+                            <strong>
+                                Generate project plan with AI
+                            </strong>
+                            <p>
+                                Let SprintPilot AI generate initial tasks,
+                                milestones and a project plan for you.
+                            </p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" checked [(ngModel)]="project.generate_ai_plan"/>
+                            <span></span>
+                        </label>
+                    </div>
+                    <!-- ACTIONS -->
+                    <div class="form-actions full">
+                        <button class="cancel-button" (click)="cancel()">
+                            Cancel
+                        </button>
+                        <button class="create-button" (click)="createProject()">
+                            Create Project
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>

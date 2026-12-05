@@ -1,0 +1,632 @@
+<div class="app-layout">
+  <app-sidebar></app-sidebar>
+  <main class="main-content">
+    <app-topbar></app-topbar>
+    <section class="page-content">
+      <!-- PAGE HEADER -->
+      <div class="page-header">
+        <div>
+          <h2>Reports</h2>
+          <p>
+            Generate, upload and manage project reports.
+          </p>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="secondary-btn" (click)="openUploadModal()">
+            Upload Report
+          </button>
+          <button type="button" class="primary-btn" (click)="openGenerateModal()">
+            + Generate Report
+          </button>
+        </div>
+      </div>
+      <div class="ai-generator-card">
+        <div class="ai-generator-content">
+          <div class="ai-icon">
+            ✨
+          </div>
+          <div>
+            <h3>AI Report Generator</h3>
+            <p>
+              Generate project, sprint, team,
+              task and executive reports using AI.
+            </p>
+          </div>
+        </div>
+        <button type="button" class="generate-card-btn" (click)="openGenerateModal()"> Generate Report </button>
+      </div>
+      <div class="stats-grid">
+        <!-- TOTAL REPORTS -->
+        <div class="stat-card">
+          <div class="stat-icon">📄</div>
+          <div>
+            <span class="stat-label"> Total Reports </span>
+            <h3>{{ totalReports }}</h3>
+          </div>
+        </div>
+        <!-- THIS MONTH -->
+        <div class="stat-card">
+          <div class="stat-icon"> 📅 </div>
+          <div>
+            <span class="stat-label"> This Month </span>
+            <h3> {{ thisMonthCount }} </h3>
+          </div>
+        </div>
+        <!-- COMPLETED -->
+        <div class="stat-card">
+          <div class="stat-icon"> ✓ </div>
+          <div>
+            <span class="stat-label"> Completed </span>
+            <h3> {{ completedReports }} </h3>
+          </div>
+        </div>
+        <!-- AI GENERATED -->
+        <div class="stat-card">
+          <div class="stat-icon"> ✨ </div>
+          <div>
+            <span class="stat-label"> AI Generated </span>
+            <h3> {{ aiGeneratedReports }} </h3>
+          </div>
+        </div>
+      </div>
+      <div class="reports-toolbar">
+        <div class="search-box">
+          <span class="search-icon"> 🔍 </span>
+          <input type="text" placeholder="Search reports..." [(ngModel)]="searchTerm" (ngModelChange)="onSearch()" />
+        </div>
+        <div class="filter-box">
+          <label> Report Type </label>
+          <select [(ngModel)]="selectedFilter" (ngModelChange)="onFilterChange()">
+            <option value="All">
+              All Reports
+            </option>
+            @for (
+            type of reportTypes;
+            track type.value
+            ) {
+            <option [value]="type.value">
+              {{ type.label }}
+            </option>
+            }
+          </select>
+        </div>
+      </div>
+      <div class="reports-card">
+        <div class="reports-card-header">
+          <div>
+            <h3> Reports </h3>
+            <p>
+              {{ filteredReports.length }}
+              report(s) found
+            </p>
+          </div>
+        </div>
+        @if (paginatedReports.length > 0) {
+        <div class="table-wrapper">
+          <table class="reports-table">
+            <thead>
+              <tr>
+                <th> Report </th>
+                <th> Project </th>
+                <th>Type </th>
+                <th>Format </th>
+                <th> Created By </th>
+                <th> Date </th>
+                <th> Status </th>
+                <th> Action </th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (
+              report of paginatedReports;
+              track report.id
+              ) {
+              <tr>
+                <!-- REPORT NAME -->
+                <td>
+                  <div class="report-name-cell">
+                    <div class="report-icon">
+                      {{
+                      getFormatIcon(
+                      report.format
+                      )
+                      }}
+                    </div>
+                    <div>
+                      <strong>
+                        {{ report.name }}
+                      </strong>
+                      @if (
+                      report.source === 'AI'
+                      ) {
+                      <span class="ai-badge">
+                        AI Generated
+                      </span>
+                      } @else {
+                      <span class="manual-badge">
+                        Uploaded
+                      </span>
+                      }
+                    </div>
+                  </div>
+                </td>
+                <!-- PROJECT -->
+                <td>
+                  {{
+                  getProjectName(
+                  report.project_id
+                  )
+                  }}
+                </td>
+                <!-- TYPE -->
+                <td>
+                  {{
+                  getReportTypeLabel(
+                  report.type
+                  )
+                  }}
+                </td>
+                <!-- FORMAT -->
+                <td>
+                  <span class="format-badge">
+                    {{
+                    getFormatIcon(
+                    report.format
+                    )
+                    }}
+                    {{
+                    getFormatLabel(
+                    report.format
+                    )
+                    }}
+                  </span>
+                </td>
+                <!-- CREATED BY -->
+                <td>
+                  {{ report.createdBy }}
+                </td>
+                <!-- DATE -->
+                <td>
+                  {{
+                  report.date
+                  | date:'MMM d, yyyy'
+                  }}
+                </td>
+                <!-- STATUS -->
+                <td>
+                  <span class="status-badge" [class.ready]="
+                          report.status === 'Ready'
+                        ">
+                    {{ report.status }}
+                  </span>
+                </td>
+                <!-- ACTION -->
+                <td>
+                  <div class="action-buttons">
+                    <button type="button" class="view-btn" (click)="openReport(report)">
+                      View
+                    </button>
+                    <button type="button" class="download-btn" (click)="downloadReport(report)">
+                      Download
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        @if (totalPages > 1) {
+        <div class="pagination">
+          <button type="button" class="pagination-arrow" [disabled]="currentPage === 1" (click)="previousPage()">
+            ‹
+          </button>
+          @for (
+          page of pageNumbers;
+          track $index
+          ) {
+          @if (page === '...') {
+          <span class="page-dots">
+            ...
+          </span>
+          } @else {
+          <button type="button" class="page-number" [class.active]="
+                      currentPage === page
+                    " (click)="goToPage(+page)">
+            {{ page }}
+          </button>
+          }
+          }
+          <button type="button" class="pagination-arrow" [disabled]="
+                  currentPage === totalPages
+                " (click)="nextPage()">
+            ›
+          </button>
+        </div>
+        }
+        } @else {
+        <!-- EMPTY STATE -->
+        <div class="empty-state">
+          <div class="empty-icon"> 📄</div>
+          <h3> No reports found </h3>
+          <p>
+            Generate a new report or upload
+            an existing report to get started.
+          </p>
+          <div class="empty-actions">
+            <button type="button" class="secondary-btn" (click)="openUploadModal()">
+              Upload Report
+            </button>
+            <button type="button" class="primary-btn" (click)="openGenerateModal()">
+              Generate Report
+            </button>
+          </div>
+        </div>
+        }
+      </div>
+    </section>
+  </main>
+</div>
+@if (showGenerateModal) {
+<div class="modal-overlay" (click)="closeGenerateModal()">
+  <div class="modal" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <div>
+        <h2> Generate Report </h2>
+        <p> Generate an AI-powered report. </p>
+      </div>
+      <button type="button" class="close-btn" (click)="closeGenerateModal()">
+        ×
+      </button>
+    </div>
+    <div class="modal-body">
+      <!-- PROJECT -->
+      <div class="form-group">
+        <label>
+          Project
+          <span>*</span>
+        </label>
+        <select [(ngModel)]="selectedProjectId">
+          <option [ngValue]="null">
+            Select Project
+          </option>
+          @for (
+          project of projects;
+          track project.id
+          ) {
+          <option [ngValue]="project.id">
+            {{ project.name }}
+          </option>
+          }
+        </select>
+      </div>
+      <!-- REPORT TYPE -->
+      <div class="form-group">
+        <label>
+          Report Type
+          <span>*</span>
+        </label>
+        <select [(ngModel)]="selectedReportType" (ngModelChange)="onReportTypeChange()">
+          @for (
+          type of reportTypes;
+          track type.value
+          ) {
+          <option [value]="type.value">
+            {{ type.label }}
+          </option>
+          }
+        </select>
+      </div>
+      <!-- FORMAT -->
+      <div class="form-group">
+        <label>
+          Format
+          <span>*</span>
+        </label>
+        <div class="format-options">
+          @for (
+          format of availableFormats;
+          track format
+          ) {
+          <label class="format-option">
+            <input type="radio" name="generateReportFormat" [value]="format" [(ngModel)]="selectedFormat" />
+            <span>
+              {{
+              getFormatIcon(format)
+              }}
+              {{
+              getFormatLabel(format)
+              }}
+            </span>
+          </label>
+          }
+        </div>
+      </div>
+      <!-- INFO -->
+      <div class="modal-info">
+        <span>
+          ✨
+        </span>
+        <p>
+          The AI will generate the selected
+          report using the selected project's
+          available data.
+        </p>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="cancel-btn" [disabled]="generatingReport" (click)="closeGenerateModal()">
+        Cancel
+      </button>
+      <button type="button" class="primary-btn" [disabled]="generatingReport" (click)="generateReport()">
+        @if (generatingReport) {
+        Generating...
+        } @else {
+        Generate Report
+        }
+      </button>
+    </div>
+  </div>
+</div>
+}
+@if (showUploadModal) {
+<div class="modal-overlay" (click)="closeUploadModal()">
+  <div class="modal" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <div>
+        <h2>
+          Upload Report
+        </h2>
+        <p>
+          Upload an existing project report.
+        </p>
+      </div>
+      <button type="button" class="close-btn" (click)="closeUploadModal()">
+        ×
+      </button>
+    </div>
+    <div class="modal-body">
+      <!-- PROJECT -->
+      <div class="form-group">
+        <label>
+          Project
+          <span>*</span>
+        </label>
+        <select [(ngModel)]="selectedProjectId">
+          <option [ngValue]="null">
+            Select Project
+          </option>
+          @for (
+          project of projects;
+          track project.id
+          ) {
+          <option [ngValue]="project.id">
+            {{ project.name }}
+          </option>
+          }
+        </select>
+      </div>
+      <!-- REPORT TYPE -->
+      <div class="form-group">
+        <label>
+          Report Type
+          <span>*</span>
+        </label>
+        <select [(ngModel)]="uploadReportType" (ngModelChange)="onUploadReportTypeChange()">
+          @for (
+          type of reportTypes;
+          track type.value
+          ) {
+          <option [value]="type.value">
+            {{ type.label }}
+          </option>
+          }
+        </select>
+      </div>
+      <!-- ALLOWED FORMATS -->
+      <div class="allowed-formats">
+        <strong>
+          Allowed formats:
+        </strong>
+        @for (
+        format of (
+        reportTypes.find(
+        item =>
+        item.value === uploadReportType
+        )?.formats || []
+        );
+        track format
+        ) {
+        <span>
+          {{ getFormatLabel(format) }}
+        </span>
+        }
+      </div>
+      <!-- FILE -->
+      <div class="form-group">
+        <label>
+          Report File
+          <span>*</span>
+        </label>
+        <input type="file" accept=".pdf,.xlsx,.xls,.pptx" (change)="onFileSelected($event)" />
+        <small>
+          The uploaded file must match the
+          selected report type's supported format.
+        </small>
+      </div>
+      <!-- SELECTED FILE -->
+      @if (selectedFile) {
+      <div class="selected-file">
+        <div>
+          <strong>
+            {{ selectedFile.name }}
+          </strong>
+          <span>
+            {{
+            getFormatLabel(
+            selectedFile.name
+            .split('.')
+            .pop()
+            ?.toLowerCase() === 'pdf'
+            ? 'pdf'
+            : selectedFile.name
+            .split('.')
+            .pop()
+            ?.toLowerCase() === 'pptx'
+            ? 'ppt'
+            : 'excel'
+            )
+            }}
+          </span>
+        </div>
+        <span class="valid-file"> ✓ Valid </span>
+      </div>
+      }
+      <!-- INFO -->
+      <div class="modal-info">
+        <span>
+          ℹ️
+        </span>
+        <p>
+          Uploaded reports will appear in
+          the reports list with your username
+          as the creator.
+        </p>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="cancel-btn" [disabled]="uploadingReport" (click)="closeUploadModal()">
+        Cancel
+      </button>
+      <button type="button" class="primary-btn" [disabled]="uploadingReport" (click)="uploadReport()">
+        @if (uploadingReport) {
+        Uploading...
+        } @else {
+        Upload Report
+        }
+      </button>
+    </div>
+  </div>
+</div>
+}
+@if (showViewModal && selectedReport) {
+<div class="modal-overlay" (click)="closeViewModal()">
+  <div class="modal view-modal" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <div>
+        <h2>
+          {{ selectedReport.name }}
+        </h2>
+        <p>
+          {{
+          getReportTypeLabel(
+          selectedReport.type
+          )
+          }}
+        </p>
+      </div>
+      <button type="button" class="close-btn" (click)="closeViewModal()">
+        ×
+      </button>
+    </div>
+    <div class="modal-body">
+      <!-- REPORT DETAILS -->
+      <div class="report-detail-grid">
+        <div class="detail-item">
+          <span> Project </span>
+          <strong>
+            {{
+            getProjectName(
+            selectedReport.project_id
+            )
+            }}
+          </strong>
+        </div>
+        <div class="detail-item">
+          <span> Report Type </span>
+          <strong>
+            {{
+            getReportTypeLabel(
+            selectedReport.type
+            )
+            }}
+          </strong>
+        </div>
+        <div class="detail-item">
+          <span> Format </span>
+          <strong>
+            {{
+            getFormatIcon(
+            selectedReport.format
+            )
+            }}
+            {{
+            getFormatLabel(
+            selectedReport.format
+            )
+            }}
+          </strong>
+        </div>
+        <div class="detail-item">
+          <span> Created By </span>
+          <strong> {{ selectedReport.createdBy }} </strong>
+        </div>
+        <div class="detail-item">
+          <span> Source </span>
+          <strong>
+            @if (
+            selectedReport.source === 'AI'
+            ) {
+            AI Assistant
+            } @else {
+            Manual Upload
+            }
+          </strong>
+        </div>
+        <div class="detail-item">
+          <span> Status </span>
+          <strong> {{ selectedReport.status }} </strong>
+        </div>
+      </div>
+      <!-- AI SUMMARY -->
+      @if (
+      selectedReport.ai_summary
+      ) {
+      <div class="summary-section">
+        <h3> AI Summary </h3>
+        <p> {{ selectedReport.ai_summary }} </p>
+      </div>
+      }
+      <!-- DOWNLOAD -->
+      <div class="download-section">
+        <div>
+          <strong>
+            Report File
+          </strong>
+          <p>
+            Download the generated or
+            uploaded
+            {{
+            getFormatLabel(
+            selectedReport.format
+            )
+            }}
+            file.
+          </p>
+        </div>
+        <button type="button" class="primary-btn" (click)="downloadReport(selectedReport)">
+          Download
+          {{
+          getFormatLabel(
+          selectedReport.format
+          )
+          }}
+        </button>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="cancel-btn" (click)="closeViewModal()"> Close</button>
+    </div>
+  </div>
+</div>
+}
