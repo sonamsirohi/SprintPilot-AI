@@ -85,32 +85,6 @@ It combines a modern Angular frontend with a Python FastAPI backend and PostgreS
                      |
                 PostgreSQL
 
-## 📂 Project Structure
-
-SprintPilot-AI/
-│
-├── backend/
-│   ├── app/
-│   │   ├── models/
-│   │   ├── schemas/
-│   │   ├── routes/
-│   │   ├── utils/
-│   │   ├── database.py
-│   │   └── main.py
-│   │
-│   └── requirements.txt
-│
-├── frontend/
-│   ├── src/
-│   │   └── app/
-│   │       ├── pages/
-│   │       ├── services/
-│   │       └── shared/
-│   │
-│   └── package.json
-│
-└── .gitignore
-
 
 ## ⚙️ Installation and Setup
 
